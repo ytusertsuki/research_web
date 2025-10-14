@@ -1,0 +1,592 @@
+body.home {
+  background-color: #1a1a1a; 
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 250px 1fr 1fr;
+  grid-template-rows: 70px 250px 1fr 1fr;
+  grid-template-areas:
+    "sidebar profile profile"
+    "sidebar data-top data-top"
+    "sidebar exercise app-content"
+    "sidebar exercise app-content"
+    "sidebar exercise app-content";
+  height: 100vh;
+  gap: 10px; /* 各エリアの余白 */
+  background-color: #1a1a1a;
+}
+
+.menu-header{
+  display: none;
+}
+
+/* サイドバー */
+.sidebar {
+  width: 230px;   /* 元の grid 幅に合わせる */
+  height: calc(100vh - 30px);
+  grid-area: sidebar;
+  border: 3px solid #FF1A1A; 
+  border-radius: 33px;
+  background-color: #959292;
+  text-align: center; 
+  margin: 10px;
+  box-shadow: 0 0 5px #FF1A1A, 0 0 10px #FF3333, 0 0 15px #FF6666;
+  position: fixed;
+}
+
+.title-area{
+    display: flex;
+    justify-content: center;
+    width: 90%
+}
+
+.title-area img{
+    width: 65px;
+    height: 65px;
+    border-radius: 33px;
+}
+
+.title-area h2{
+  color: #FFFFFF;
+}
+
+.menu-table{
+    display: flex;
+    flex-direction: column;
+}
+
+.menu-link{
+    font-size: 15px;
+    text-align: left;
+    color: black;
+    display: flex;
+    align-items: center; /* 縦方向中央揃え */
+    gap: 8px; /* アイコンと文字の間の余白 */
+    padding: 4px 8px; /* ホバー時も固定にできる */
+    background-color: transparent;
+    text-decoration: none;
+}
+
+.menu-link i{
+    margin: 10px;
+}
+
+.menu-link:hover {
+  background-color: #007BFF; /* ホバー時の背景色 */
+  color: #fff;               /* 文字色を白に */
+}
+
+/* プロフィール */
+.profile-area {
+  grid-area: profile;
+  display: flex;   
+  align-items: center;  
+  justify-content: flex-end;   
+  margin-top: 10px;
+}
+
+.profile-container{
+    width: 150px;
+    height: 45px;
+    border: 3px solid #FF1A1A; 
+    border-radius: 33px;
+    background-color: #959292;
+    text-align: center; 
+    margin: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 2px #FF1A1A, 0 0 4px #FF3333, 0 0 6px #FF6666;
+}
+
+.profile-container {
+    color: #fff;
+}
+
+.profile-container i{
+    margin: 5px;
+}
+
+.data-top{
+    grid-area: data-top;
+    display: grid;
+    grid-template-columns: 6fr 4fr;
+    gap: 10px;
+    margin-right: 10px;
+    color: #FFFFFF;
+}
+/* サマリー */
+.samary {
+  border: 3px solid #FF1A1A; 
+  border-radius: 33px;
+  background-color: #959292;
+  text-align: center;
+  box-shadow: 0 0 2px #FF1A1A, 0 0 4px #FF3333, 0 0 6px #FF6666;
+}
+.samary-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+.samary p{
+  text-align: center;
+}
+
+.samary-card{
+  background: #959292;
+  color: #fff;
+  border-radius: 16px;
+  padding: 12px;
+  width: 80%;
+  box-shadow: 0 0 6px rgba(255, 26, 26, 0.15);
+  border: 2px solid rgba(255, 26, 26, 0.3);
+}
+.samary-top{
+  display: flex;
+  justify-content: space-between;
+  margin: 0px 10px 0px 10px;
+}
+
+.samary-body{
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.samary-icon{
+  font-size: 2rem; /* emojiや画像のサイズ */
+  margin-bottom: 6px;
+}
+
+.samary-name{
+  font-size: 0.95rem;
+  color: #fff;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  max-width: 110px;
+  text-align: center;
+}
+
+.samary-arrow{
+  display: flex;
+  align-items: center;
+  font-size: 1.4rem;
+  color: #fff;
+  
+}
+/* カレンダー */
+.calendar {
+  background: khaki;
+  border: 3px solid #FF1A1A; 
+  border-radius: 33px;
+  background-color: #959292;
+  text-align: center; 
+  box-shadow: 0 0 2px #FF1A1A, 0 0 4px #FF3333, 0 0 6px #FF6666;
+}
+
+.week-calendar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 10px;
+}
+
+.day-box {
+  background-color: #959292;
+  border: 2px solid rgba(255, 26, 26, 0.4);
+  border-radius: 12px;
+  width: 70px;
+  text-align: center;
+  padding: 8px;
+  box-shadow: 0 0 4px rgba(255, 26, 26, 0.2);
+  color: white;
+}
+
+.day-box.today {
+  border: 2px solid #FF3333;
+  box-shadow: 0 0 10px #FF6666;
+}
+
+.weekday {
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.calendar-icon {
+  font-size: 1.5rem;
+  margin-top: 4px;
+}
+
+
+/* 運動を実施 */
+.exercise {
+  width: 100%;
+  height: 100%;
+  grid-area: exercise;
+  position: relative;
+}
+
+.photo-card {
+  display: block;
+  width: 100%;
+  height: 100%;
+  text-decoration: none;
+}
+
+.frame{
+  width: 100%;
+  height: 100%;
+  border-radius: 33px;
+  position: relative;
+  overflow: hidden;
+}
+
+.exercise .frame {
+  background:
+      radial-gradient(circle at top left, #B1B0B0 0%, transparent 40%),
+      radial-gradient(circle at top right, #F4F4F4 0%, transparent 40%),
+      radial-gradient(circle at bottom left, #3D3D3C 0%, transparent 40%),
+      radial-gradient(circle at bottom right, #F7944A 0%, transparent 40%);
+}
+
+.top-block .frame{
+    background:
+      radial-gradient(circle at top left, #F1F1F1 0%, transparent 40%),
+      radial-gradient(circle at top right, #B0B0B0 0%, transparent 40%),
+      radial-gradient(circle at bottom left, #5BCD84 0%, transparent 40%),
+      radial-gradient(circle at bottom right, #402DAD 0%, transparent 40%);
+}
+
+.search .frame{
+    background:
+      radial-gradient(circle at top left, #A8DCF4 0%, transparent 40%),
+      radial-gradient(circle at top right, #D4DEE3 0%, transparent 40%),
+      radial-gradient(circle at bottom left, #6F9DB8 0%, transparent 40%),
+      radial-gradient(circle at bottom right, #1A5A7F 0%, transparent 40%);
+}
+
+.edit-profile .frame{
+    background:
+      radial-gradient(circle at top left, #4b5839 0%, transparent 40%),
+      radial-gradient(circle at top right, #d78472 0%, transparent 40%),
+      radial-gradient(circle at bottom left, #FFFEB8 0%, transparent 40%),
+      radial-gradient(circle at bottom right, #c2442a 0%, transparent 40%);
+}
+.photo-card .image{
+  width: 95%;
+  height: 95%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  object-fit: cover;
+  border-radius: 33px;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+}
+
+/* フォトカードアイコン */
+.frame .icon{
+  width: 30px;
+  height: 30px;
+  border:1px solid #FFFFFF;
+  border-radius: 33px;
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: 10%;
+  left: 10%;
+  z-index: 1;
+}
+
+.frame i{
+  color: #fff;
+}
+
+.frame .label{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 20px;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 0 0 8px rgba(0,0,0,0.6);
+  z-index: 1;
+}
+
+.frame .arrow{
+  width: 40px;
+  height: 40px;
+  border:3px solid #FFFFFF;
+  border-radius: 33px;
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: 65%;
+  left: 50%;          
+  transform: translateX(-50%);
+  z-index: 1;
+  opacity: 0.5;
+}
+
+.arrow-icon{
+  font-size: 25px;
+  color: #FFFFFF;
+}
+
+.app-content{
+    grid-area: app-content;
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 10px; 
+}
+
+/* データ閲覧 */
+.top-block {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  margin-right: 10px;
+}
+
+.bottom-block{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-right: 10px;
+    margin-bottom: 10px;
+}
+
+/* 運動を検索 */
+.search {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+/* プロフィール編集 */
+.edit-profile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+@media screen and (max-width: 480px) {
+  .menu-header {
+    margin-left: 15px;
+    display: block;
+    height: 50px;
+  }
+
+  .title-area{
+    display: flex;
+    align-items: center;
+    justify-content: left;
+  }
+
+.title-area img{
+    width: 40px;
+    height: 40px;
+    border-radius: 33px;
+}
+
+.title-area h2{
+  font-size: 22px;
+  color: #FFFFFF;
+}
+
+  .dashboard {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;  /* 上下で均等にする */
+  grid-template-areas:
+    "data-top data-top"
+    "exercise app-content";
+  gap: 8px;
+  padding: 8px;
+  height: 100vh; /* 全体の高さを確保 */
+  }
+  /* サイドバーとプロフィールを非表示 */
+  .dashboard .sidebar,
+  .dashboard .profile-area {
+    display: none;
+  }
+  
+  .data-top{
+    display: block;
+  }
+  .samary{
+    height: 45%;
+    margin: 10px;
+  }
+.samary-container p{
+  font-size: 14px;
+}
+  .samary-card{
+  background: #959292;
+  color: #fff;
+  border-radius: 16px;
+  padding: 6px;
+  width: 80%;
+  box-shadow: 0 0 6px rgba(255, 26, 26, 0.15);
+  border: 2px solid rgba(255, 26, 26, 0.3);
+}
+.samary-top{
+  display: flex;
+  justify-content: space-between;
+  margin: 0px 10px 0px 10px;
+}
+.samary-session-label{
+  font-size: 10px;
+}
+.samary-session-item{
+  font-size: 10px;
+}
+  .samary-body{
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .samary-icon{
+    font-size: 16px; /* emojiや画像のサイズ */
+    margin-bottom: 6px;
+  }
+
+  .samary-name{
+    font-size: 12px;
+    color: #fff;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    max-width: 110px;
+    text-align: center;
+  }
+
+  .samary-arrow{
+    display: flex;
+    align-items: center;
+    font-size: 10px;
+    color: #fff;
+    
+  }
+  .calendar{
+    height: 45%;
+    margin: 10px;
+  }
+.calendar-container p{
+  font-size: 14px;
+}
+  .week-calendar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  margin-top: 5px;
+  padding: 3px;
+}
+
+.day-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  background-color: #959292;
+  border: 2px solid rgba(255, 26, 26, 0.4);
+  border-radius: 12px;
+  width: 20px;
+  text-align: center;
+  padding: 6px;
+  box-shadow: 0 0 4px rgba(255, 26, 26, 0.2);
+  color: white;
+}
+
+.day-box.today {
+  border: 2px solid #FF3333;
+  box-shadow: 0 0 10px #FF6666;
+}
+
+.weekday {
+  font-weight: bold;
+  margin-bottom: 4px;
+  font-size: 10px;
+}
+.date{
+  font-size: 10px;
+}
+
+.calendar-icon {
+  font-size: 10px;
+  margin-top: 4px;
+}
+  /* 各ブロックのカード風スタイル */
+  .data-top,
+  .exercise,
+  .app-content {
+    background: #2a2a2a;
+    border-radius: 10px;
+    padding: 10px;
+  }
+  .exercise .label{
+    font-size: 12px;
+  }
+  .app-content{
+    height: 100%;
+  }
+  .app-content .label{
+    font-size: 12px;
+  }
+
+  .frame .icon{
+    width: 15px;
+    height: 15px;
+    border:1px solid #FFFFFF;
+    border-radius: 33px;
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: 15%;
+    left: 15%;
+    z-index: 1;
+  }
+
+  .frame .arrow{
+  width: 15px;
+  height: 15px;
+  border:3px solid #FFFFFF;
+  border-radius: 33px;
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: 65%;
+  left: 50%;          
+  transform: translateX(-50%);
+  z-index: 1;
+  opacity: 0.5;
+}
+
+.arrow-icon{
+  font-size: 10px;
+  color: #FFFFFF;
+}
+
+  .frame i{
+    font-size: 8px;
+  }
+
+  .top-block{
+    height: 100%;
+    margin: 0px 5px;
+  }
+  .bottom-block{
+    height: 100%;
+    margin: 0px 5px;
+  }
+}

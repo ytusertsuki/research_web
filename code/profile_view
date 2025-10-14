@@ -1,0 +1,22 @@
+<div class="profile-view">
+    <!-- プロフィールアイコン（クリックで変更可能） -->
+    <div class="portfolio-picture">
+        <img src="/static/uploads/default.png" alt="User Icon" class="profile-icon" id="iconPreview">
+        <input type="file" id="iconUpload" name="icon" accept="image/*" style="display:none;">
+    </div>
+
+    <!-- ユーザー情報 -->
+    <div class="user-info">
+        <p><strong>ユーザー名:</strong> <span id="usernameDisplay">John Doe</span></p>
+        <p><strong>年齢:</strong> <span id="ageDisplay">25</span></p>
+        <p><strong>体重:</strong> <span id="weightDisplay">65</span> kg</p>
+        <p><strong>身長:</strong> <span id="heightDisplay">170</span> cm</p>
+    </div>
+
+    <!-- 編集ボタン -->
+    <div class="form-actions">
+        <button id="editBtn">編集</button>
+        <button id="saveBtn" style="display:none;">保存</button>
+        <button id="cancelBtn" style="display:none;">キャンセル</button>
+    </div>
+</div>

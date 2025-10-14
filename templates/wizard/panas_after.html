@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block content %}
+
+
+<form action="/after_panas" method="POST">
+<div class = "swiper panas_swiper">
+    <div class = "swiper-wrapper">
+        {% for question_index in range(questions|length) %}
+        <div class ="swiper-slide">
+            <div class = "message_box">
+                <div class = "categories" id = "question_container">「{{questions[question_index]}}」</div>
+                <div class = "base_message">今あなたはどのように感じていますか</div>
+            </div>
+        
+            <div class = "choice_form">
+                <ol class = "choice_contents">
+                    <li class = "list">全く感じなかった</li>
+                    <li class = "list">ほとんど感じなかった</li>
+                    <li class = "list">少し感じた</li>
+                    <li class = "list">かなり感じた</li>
+                    <li class = "list">非常に感じた</li>
+                    <li class = "list">極めて強く感じた</li>
+                </ol>
+                <div class = "border"></div>
+                <div class="radios">
+                {% for i in range(1,7)%}
+                    <input id="radio{{question_index}}_{{i}}" name="q{{question_index }}" value = "{{questions[question_index]}}_{{values[i-1]}}" type="radio" {% if i == 1 %}checked{% endif %} />
+                    <label for="radio{{question_index}}_{{i}}"></label>
+                {% endfor %}
+                <span class="slider"></span>
+                </div>
+                <div class = "border"></div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="swiper-pagination"></div>
+
+    <div class="arrow_box">
+        <div class="prev_btn">
+            <span class="arrow -left"></span>
+            <p>前へ</p>
+        </div>
+        <div class="next_btn">
+            <span class="arrow -right"></span>
+            <p>次へ</p>
+        </div>
+    </div>
+</div>
+    <button class = "submit_button" type="submit">送信</button>
+</form>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const swiper = new Swiper(".panas_swiper", {
+    direction: "horizontal",
+    navigation: {
+      nextEl: ".next_btn",
+      prevEl: ".prev_btn",
+    },
+    pagination: {
+      el: ".swiper-pagination",
+      clickable: true,
+    },
+  });
+  console.log("Swiper initialized:", swiper);
+});
+
+
+const observer = new MutationObserver(() => {
+    const pagination = document.querySelector(".swiper-pagination");
+    if (pagination) {
+      pagination.style.position = "fixed";
+      pagination.style.bottom = "35%";
+      pagination.style.left = "50%";
+      pagination.style.transform = "translateX(-50%)";
+      pagination.style.zIndex = "1000";
+    }
+  });
+
+  observer.observe(document.body, { childList: true, subtree: true });
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".radios").forEach(radios => {
+    const slider = radios.querySelector('.slider');
+    const labels = radios.querySelectorAll("label");
+
+    labels.forEach((label, index) => {
+      label.addEventListener("click", () => {
+        const leftPercent = 3.5 + index * 17.4; // スライダーの位置を計算（必要に応じて微調整）
+        slider.style.left = `${leftPercent}%`;
+      });
+    });
+  });
+});
+</script>
+
+{% endblock %}

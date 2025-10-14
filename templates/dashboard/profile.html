@@ -1,0 +1,210 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="profile-dashboard">
+    <div class="grid-container">
+        <div class="portfolio-picture">
+            <a href="{{ url_for('home') }}" class="back-button">
+                <i class="fa-solid fa-angle-left"></i>
+            </a>
+            
+            <div class="foot">
+                <img src="/static/img/left_foot.png" alt="足" id="left-foot1">
+                <img src="/static/img/right_foot.png" alt="足" id="right-foot1">
+                <img src="/static/img/left_foot.png" alt="足" id="left-foot2">
+                <img src="/static/img/right_foot.png" alt="足" id="right-foot2">
+                <img src="/static/img/left_foot.png" alt="足" id="left-foot3">
+                <img src="/static/img/right_foot.png" alt="足" id="right-foot3">
+                <img src="/static/img/left_foot.png" alt="足" id="left-foot4">
+                <img src="/static/img/right_foot.png" alt="足" id="right-foot4">
+            </div>
+            <div class="profile-icon">
+                <img src="/static/img/profile_logo.png" alt="default" id="iconPreview">
+                <input type="file" id="iconUpload" name="icon" accept="image/*" >
+            </div>
+            <div class="nickname">
+                <h3>ユーザーネーム</h3>
+                <p>{{profile_display.name or "太郎"}}</p>
+            </div>
+        </div>
+
+        <div class="user-status">
+            <div class="status-box">
+                <div class="status-content">
+                    <div class="status-title">運動継続日数</div>
+                    <div class="status-data"></div>
+                </div>
+
+                <div class="status-content">
+                    <div class="status-title">感情スコア</div>
+                    <div class="status-data"></div>
+                </div>
+
+                <div class="status-content">
+                    <div class="status-title">連続記録</div>
+                    <div class="status-data"></div>
+                </div>
+
+            </div>
+        </div>
+        <div class="user-content">
+            <div class="user-info-container">
+                <div class="info-container">
+                    <form action="profile" method="POST" id="userForm">    
+                        <div class="info-title">基本情報</div>
+                            <div class="content-info">
+                            <div class="content-value">
+                                <label>名前: </label>
+                                <span id="nameDisplay">{{profile_display.name or "太郎"}}</span>
+                                <input type="text" name ="name"id="name-input" value="{{profile_display.name or '太郎' }}" style="display:none;">
+                            </div class="content-value">
+
+                            <div class="content-value">
+                                <label>年齢: </label>
+                                <span id="ageDisplay">{{profile_display.age or 22}}</span>
+                                <input type="number" name="age"id="age-input" value="{{profile_display.age or 22}}" style="display:none;" min="0" max="120">
+                            </div class="content-value">
+
+                            <div class="content-value">
+                                <label>性別: </label>
+                                <span id="sexDisplay">{{profile_display.gender or "女性"}}</span>
+                                <input type="text" name="sex"id="sex-input" value="{{profile_display.gender or '女性'}}" style="display:none;">
+                            </div>
+
+                            <div class="content-value">
+                                <label>地域: </label>
+                                <span id="fromDisplay">{{ profile_display.region or "大阪" }}</span>
+                                <input type="text" name="from" id="from-input" value="{{ profile_display.region or '大阪' }}" style="display:none;">
+                            </div>
+                        </div>
+
+                        <button type="button"  id="edit_user_button" class="edit_button">編集</button>
+                        <button type= "submit" name="action" value="save_basic" id="save_user_button" class="save_button" style="display:none;">保存</button>
+                    </form>
+                </div>
+            </div>
+            
+
+            <div class="body-info-container">
+                <div class="info-container">
+                    <form action="profile" method="POST" id="userForm2">    
+                        <div class="info-title">身体情報</div>
+                        <div class="content-info">
+                            <div class="content-value">
+                                <label>身長: </label>
+                                <span id="heightDisplay">{{profile_display.height or 165}}</span>
+                                <input type="number" name="height" id="height-input" value="{{profile_display.height or 165}}" style="display:none;" min="100" max="210">
+                            </div>
+
+                            <div class="content-value">
+                                <label>体重: </label>
+                                <span id="weightDisplay">{{profile_display.weight or 55}}</span>
+                                <input type="number" name="weight" id="weight-input" value="{{profile_display.weight or 55}}" style="display:none;" min="30" max="200">
+                            </div>
+
+                            <div class="content-value">
+                                <label>目標体重: </label>
+                                <span id="goalweightDisplay">{{profile_display.target_weight or 57}}</span>
+                                <input type="number" name="goal_weight" id="goal-input" value="{{profile_display.target_weight or 57}}" style="display:none;" min="0" max="200">
+                            </div>
+
+                            <div class="content-value">
+                                <label>運動の目的: </label>
+                                <span id="proposalDisplay">{{profile_display.purpose or "筋肥大"}}</span>
+                                <input type="text" name="exercise_goal" id="proposal-input" value="{{profile_display.purpose or '筋肥大'}}" style="display:none;">
+                            </div>
+                        </div>
+                        <button type="button" id="edit_body_button" class="edit_button">編集</button>
+                        <button type="submit" name="action" id="save_body_button" value="save_body" class="save_button" style="display:none;">保存</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="award-container">
+                <div class="info-container">
+                    <div class="info-title">Coming Soon.....</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+  const edit_U_Btn = document.getElementById("edit_user_button");
+  const save_U_Btn = document.getElementById("save_user_button");
+  const edit_B_Btn = document.getElementById("edit_body_button");
+  const save_B_Btn = document.getElementById("save_body_button");
+
+// 写真のID取得    
+    const edit_photo = document.getElementById("iconPreview")
+    const uploadPhoto = document.getElementById("iconUpload")
+
+//   ユーザー情報編集
+  edit_U_Btn.addEventListener("click", () => {
+    // 表示を隠して入力欄を表示
+    alert("おされたーーーーー");
+    document.querySelectorAll(".user-info-container span").forEach(s => s.style.display = "none");
+    document.querySelectorAll(".user-info-container input").forEach(i => i.style.display = "inline");
+    edit_U_Btn.style.display = "none";
+    save_U_Btn.style.display = "inline";
+  });
+
+//   ユーザー情報保存
+  save_U_Btn.addEventListener("click", () => {
+    // 表示を隠して入力欄を表示
+    alert("ほぞんされたー");
+    document.getElementById("nameDisplay").textContent = document.getElementById("name-input").value;
+    document.getElementById("ageDisplay").textContent = document.getElementById("age-input").value;
+    document.getElementById("sexDisplay").textContent = document.getElementById("sex-input").value;
+    document.getElementById("fromDisplay").textContent = document.getElementById("from-input").value;
+
+    document.querySelectorAll(".user-info-container span").forEach(s => s.style.display = "");
+    document.querySelectorAll(".user-info-container input").forEach(i => i.style.display = "none");
+    edit_U_Btn.style.display = "inline";
+    save_U_Btn.style.display = "none";
+  });
+
+  //   しんたい情報編集
+  edit_B_Btn.addEventListener("click", () => {
+    // 表示を隠して入力欄を表示
+    alert("おされたーーーーー");
+    document.querySelectorAll(".body-info-container span").forEach(s => s.style.display = "none");
+    document.querySelectorAll(".body-info-container input").forEach(i => i.style.display = "inline");
+    edit_B_Btn.style.display = "none";
+    save_B_Btn.style.display = "inline";
+  });
+
+  //   しんたい情報保存
+  save_B_Btn.addEventListener("click", () => {
+    // 表示を隠して入力欄を表示
+    alert("ほぞんされたー");
+    document.getElementById("heightDisplay").textContent = document.getElementById("height-input").value;
+    document.getElementById("weightDisplay").textContent = document.getElementById("weight-input").value;
+    document.getElementById("goalweightDisplay").textContent = document.getElementById("goal-input").value;
+    document.getElementById("proposalDisplay").textContent = document.getElementById("proposal-input").value;
+    document.querySelectorAll(".body-info-container span").forEach(s => s.style.display = "inline");
+    document.querySelectorAll(".body-info-container input").forEach(i => i.style.display = "none");
+    edit_B_Btn.style.display = "inline";
+    save_B_Btn.style.display = "none";
+  });
+
+//   写真編集
+edit_photo.addEventListener("click", () => {
+  alert("写真を編集")
+  console.log("画像クリックされた！");
+  uploadPhoto.click();
+});
+
+iconUpload.addEventListener("change", (event) => {
+    const file = event.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        iconPreview.src = e.target.result; // プレビュー画像を変更
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+
+</script>
+{% endblock %}

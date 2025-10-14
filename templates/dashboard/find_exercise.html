@@ -1,0 +1,412 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="search-display">
+    <div class="hidden-inputs">
+        <!-- 部位チェックボックス -->
+        <input type="checkbox" id="filter-arm" name="target" value="腕" hidden>
+        <input type="checkbox" id="filter-legs" name="target" value="脚" hidden>
+        <input type="checkbox" id="filter-chest" name="target" value="胸" hidden>
+        <input type="checkbox" id="filter-abs" name="target" value="お腹" hidden>
+        <input type="checkbox" id="filter-back" name="target" value="背中" hidden>
+        <input type="checkbox" id="filter-butt" name="target" value="お尻" hidden>
+        <input type="checkbox" id="filter-shoulder" name="target" value="肩" hidden>
+
+        <!-- 器具チェックボックス -->
+        <input type="checkbox" id="filter-gym" name="filter-equipment" value="ジム" hidden>
+        <input type="checkbox" id="filter-dumbell" name="filter-equipment" value="ダンベル" hidden>
+        <input type="checkbox" id="filter-chair" name="filter-equipment" value="椅子" hidden>
+        <input type="checkbox" id="filter-PET" name="filter-equipment" value="ペットボトル" hidden> 
+        <input type="checkbox" id="filter-towel" name="filter-equipment" value="タオル" hidden>
+        <input type="checkbox" id="filter-wall" name="filter-equipment" value="壁" hidden>
+        
+        <!-- 難易度チェックボックス -->
+        <input type="checkbox" id="filter-beginner" name="level" value="初級" hidden>
+        <input type="checkbox" id="filter-intermediate" name="level" value="中級" hidden>
+        <input type="checkbox" id="filter-advanced" name="level" value="上級" hidden>  
+    </div>
+    <div class="training-filterbar">
+        <div class="sidebar-frame">
+            <a href="{{ url_for('home') }}">
+                <div class="back-home">
+                    <i class="fa-solid fa-house"></i>
+                    ホームに戻る
+                </div>
+            </a>
+
+            <div class="filter-accordion">
+
+                <!-- 器具カテゴリ -->
+                <div class="accordion-item">
+                    <input type="checkbox" id="equipment" />
+                    <label for="equipment" class="accordion-header">器具から探す</label>
+                    <div class="accordion-content">
+                    <label for="filter-gym" class="accordion-label">ジム</label>
+                    <label for="filter-dumbell" class="accordion-label"> ダンベル</label>
+                    <label for="filter-chair" class="accordion-label"> 椅子</label>
+                    <label for="filter-PET" class="accordion-label">ペットボトル</label>
+                    <label for="filter-towel" class="accordion-label">タオル</label>
+                    <label for="filter-wall" class="accordion-label"> 壁</label>
+                    </div>
+                </div>
+
+                <!-- 難易度カテゴリ -->
+                <div class="accordion-item">
+                    <input type="checkbox" id="level" />
+                    <label for="level" class="accordion-header">難易度から探す</label>
+                    <div class="accordion-content">
+                    <label for="filter-beginner" class="accordion-label"> 初級</label>
+                    <label for="filter-intermediate" class="accordion-label"> 中級</label>
+                    <label for="filter-advanced" class="accordion-label">上級</label>
+                    </div>
+                </div>
+
+                <!-- ターゲット部位カテゴリ -->
+                <div class="accordion-item">
+                    <input type="checkbox" id="target" />
+                    <label for="target" class="accordion-header">ターゲット部位から探す</label>
+                    <div class="accordion-content">
+                        <!-- 腕 -->
+                        <label for="filter-arm" class="accordion-label">腕</label>
+
+                        <!-- 脚 -->
+                        <label for="filter-legs" class="accordion-label">脚</label>
+
+                        <!-- 胸 -->
+                        <label for="filter-chest" class="accordion-label">胸</label>
+
+                        <!-- お腹 -->
+                        <label for="filter-abs" class="accordion-label">お腹</label>
+
+                        <!-- 背中 -->
+                        <label for="filter-back" class="accordion-label">背中</label>
+
+                        <!-- お尻 -->
+                        <label for="filter-butt" class="accordion-label">お尻</label>
+
+                        <!-- 肩 -->
+                        <label for="filter-shoulder" class="accordion-label">肩</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="search-header">
+        <div class="search_form">
+            <i class="fa-solid fa-magnifying-glass-plus"></i>
+            <input type="text">
+        </div>
+
+        <div class="fileter-category">
+            <button id="all">
+                <i class="fa-solid fa-border-all"></i>
+            </button>
+            <button id ="target-bt">
+                <i class="fa-solid fa-bullseye"></i>
+            </button>
+            <button id="tool">
+                <i class="fa-solid fa-toolbox"></i>
+            </button>
+            <button id="level-bt">
+                <i class="fa-solid fa-caret-up"></i>
+            </button>
+        </div>
+        
+    </div>
+
+    <div class="filter-contents">
+        <!-- 部位 -->
+        <div class="fileter-button">
+            <label for="filter-abs" class="filter-target">
+                <img src="/static/img/catgory_icon/abs_icon.png" alt="腹筋" >
+            </label>
+        </div>
+        <div class="fileter-button">
+            <label for="filter-arm" class="filter-target">
+                <img src="/static/img/catgory_icon/arm_icon.png" alt="腹筋" >
+            </label>
+        </div>
+        <div class="fileter-button">
+            <label for="filter-back" class="filter-target">
+                <img src="/static/img/catgory_icon/back_icon.png" alt="腹筋" >
+            </label>
+        </div>
+        <div class="fileter-button">
+            <label for="filter-butt" class="filter-target">
+                <img src="/static/img/catgory_icon/butt_icon.png" alt="腹筋" >
+            </label>
+        </div>
+        <div class="fileter-button">
+            <label for="filter-chest" class="filter-target">
+                <img src="/static/img/catgory_icon/chest_icon.png" alt="腹筋" >
+            </label>
+        </div>
+        <div class="fileter-button">
+            <label for="filter-legs" class="filter-target">
+                <img src="/static/img/catgory_icon/legs_icon.png" alt="腹筋" >
+            </label>
+        </div>
+        <div class="fileter-button">
+            <label for="filter-shoulder" class="filter-target">
+                <img src="/static/img/catgory_icon/shoulder_icon.png" alt="腹筋" >
+            </label>
+        </div>
+
+        <!-- 難易度 -->
+        <div class="fileter-button">
+            <label for="filter-beginner" class="filter-difficulty">
+                <img src="/static/img/catgory_icon/beginner.png" alt="初級" class="filter-tool">
+            </label>
+        </div>
+        <div class="fileter-button">
+            <label for="filter-intermediate" class="filter-difficulty">
+                <img src="/static/img/catgory_icon/intermediate.png" alt="中級" class="filter-tool">
+            </label>
+        </div>
+        <div class="fileter-button">
+            <label for="filter-advanced" class="filter-difficulty">
+                <img src="/static/img/catgory_icon/advanced.png" alt="上級" class="filter-tool">
+            </label>
+        </div>
+
+        <!-- 器具 -->
+         <div class="fileter-button">
+            <label for="filter-gym" class="filter-equip">
+                <img src="/static/img/gym.svg" alt="ジム" class="filter-tool">
+            </label>
+        </div>
+        <div class="fileter-button">
+            <label for="filter-dumbell" class="filter-equip">
+                <img src="/static/img/dumbell.svg" alt="ダンベル" class="filter-tool">
+            </label>
+        </div>
+        <div class="fileter-button">
+            <label for="filter-chair" class="filter-equip">
+                <img src="/static/img/chair.svg" alt="椅子" class="filter-tool">
+            </label>
+        </div>
+        <div class="fileter-button">
+            <label for="filter-PET" class="filter-equip">
+                <img src="/static/img/PET.svg" alt="ペットボトル" class="filter-tool">
+            </label>
+        </div>
+        <div class="fileter-button">
+            <label for="filter-towel" class="filter-equip">
+                <img src="/static/img/towle.svg" alt="タオル" class="filter-tool" >
+            </label>
+        </div>
+        <div class="fileter-button">
+            <label for="filter-wall" class="filter-equip">
+                <img src="/static/img/wall.svg" alt="壁" class="filter-tool">
+            </label>
+        </div>
+    </div>
+    
+    <div class="training-grid">
+        <div class="training-card" > 
+            <div class="training-image">
+                <img src="/static/img/kintore_select.png"alt="画像イメージ">
+                <span class="category stretch">
+                    筋トレ
+                </span>
+            </div>
+
+            <div class="training-content">
+                <h2>メニュー名</h2>
+
+                <div class="info-group">
+                <h3>使用器具</h3>
+                <div class="exercise-info-container">
+                    <div class="info-text">
+                        <p>必要な器具</p>
+                    </div>
+                    <div class="info-icon">
+                        <img src="" alt="器具アイコン">
+                    </div>
+                </div>
+                </div>
+
+                <div class="info-group">
+                <h3>ターゲット部位</h3>
+                <div class="info-text">
+                    <p>胸</p>
+                </div>
+                <div class="info-icon">
+                    <img src="" alt="部位アイコン">
+                </div>
+                </div>
+
+                <div class="info-group">
+                <h3>難易度</h3>
+                <div class="info-text">
+                    <p>初級</p>
+                </div>
+                <div class="info-icon">
+                    <img src="" alt="トレーニングアイコン">
+                </div>
+                </div>
+
+                <div class="info-group">
+                <p>動画リンク: <a href="" target="_blank">こちら</a></p>
+                </div> 
+            </div>
+        </div>
+        <div class="training-card" > 
+            <div class="training-image">
+                <img src="/static/img/kintore_select.png"alt="画像イメージ">
+                <span class="category stretch">
+                    筋トレ
+                </span>
+            </div>
+
+            <div class="training-content">
+                <h2>メニュー名</h2>
+
+                <div class="info-group">
+                <h3>使用器具</h3>
+                <div class="exercise-info-container">
+                    <div class="info-text">
+                        <p>必要な器具</p>
+                    </div>
+                    <div class="info-icon">
+                        <img src="" alt="器具アイコン">
+                    </div>
+                </div>
+                </div>
+
+                <div class="info-group">
+                <h3>ターゲット部位</h3>
+                <div class="info-text">
+                    <p>胸</p>
+                </div>
+                <div class="info-icon">
+                    <img src="" alt="部位アイコン">
+                </div>
+                </div>
+
+                <div class="info-group">
+                <h3>難易度</h3>
+                <div class="info-text">
+                    <p>初級</p>
+                </div>
+                <div class="info-icon">
+                    <img src="" alt="トレーニングアイコン">
+                </div>
+                </div>
+
+                <div class="info-group">
+                <p>動画リンク: <a href="" target="_blank">こちら</a></p>
+                </div> 
+            </div>
+        </div>
+        <div class="training-card" > 
+            <div class="training-image">
+                <img src="/static/img/kintore_select.png"alt="画像イメージ">
+                <span class="category stretch">
+                    筋トレ
+                </span>
+            </div>
+
+            <div class="training-content">
+                <h2>メニュー名</h2>
+
+                <div class="info-group">
+                <h3>使用器具</h3>
+                <div class="exercise-info-container">
+                    <div class="info-text">
+                        <p>必要な器具</p>
+                    </div>
+                    <div class="info-icon">
+                        <img src="" alt="器具アイコン">
+                    </div>
+                </div>
+                </div>
+
+                <div class="info-group">
+                <h3>ターゲット部位</h3>
+                <div class="info-text">
+                    <p>胸</p>
+                </div>
+                <div class="info-icon">
+                    <img src="" alt="部位アイコン">
+                </div>
+                </div>
+
+                <div class="info-group">
+                <h3>難易度</h3>
+                <div class="info-text">
+                    <p>初級</p>
+                </div>
+                <div class="info-icon">
+                    <img src="" alt="トレーニングアイコン">
+                </div>
+                </div>
+
+                <div class="info-group">
+                <p>動画リンク: <a href="" target="_blank">こちら</a></p>
+                </div> 
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.querySelectorAll('.hidden-inputs input[type="checkbox"]').forEach(input => {
+    input.addEventListener('change', () => {
+        const id = input.id;
+        const labels = document.querySelectorAll(`label[for="${id}"]`);
+        labels.forEach(label => {
+        if (input.checked) {
+            label.classList.add('checked');
+        } else {
+            label.classList.remove('checked');
+        }
+        });
+    });
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const target = document.getElementById("target-bt");
+        const level = document.getElementById("level-bt");
+        const tool = document.getElementById("tool");
+        const all = document.getElementById("all");
+
+    //フィルタリング切り替え
+    // all
+    all.addEventListener("click", () => {
+        alert("all");
+        document.querySelectorAll(".fileter-button label.filter-equip").forEach(s => s.style.display = "none");
+        document.querySelectorAll(".fileter-button label.filter-difficulty").forEach(t => t.style.display = "none");
+        document.querySelectorAll(".fileter-button label.filter-target").forEach(i => i.style.display = "grid");
+
+    });
+    // target
+    target.addEventListener("click", () => {
+        alert("target");
+        document.querySelectorAll(".fileter-button label.filter-equip").forEach(s => s.style.display = "none");
+        document.querySelectorAll(".fileter-button label.filter-difficulty").forEach(t => t.style.display = "none");
+        document.querySelectorAll(".fileter-button label.filter-target").forEach(i => i.style.display = "grid");
+
+    });
+
+    // tool
+    tool.addEventListener("click", () => {
+        alert("tool");
+        document.querySelectorAll(".fileter-button label.filter-equip").forEach(s => s.style.display = "grid");
+        document.querySelectorAll(".fileter-button label.filter-difficulty").forEach(t => t.style.display = "none");
+        document.querySelectorAll(".fileter-button label.filter-target").forEach(i => i.style.display = "none");
+
+    });
+
+    // level
+    level.addEventListener("click", () => {
+        alert("level");
+        document.querySelectorAll(".fileter-button label.filter-equip").forEach(s => s.style.display = "none");
+        document.querySelectorAll(".fileter-button label.filter-difficulty").forEach(t => t.style.display = "grid");
+        document.querySelectorAll(".fileter-button label.filter-target").forEach(i => i.style.display = "none");
+
+    });
+    });
+</script>
+
+{% endblock %}

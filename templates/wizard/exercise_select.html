@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="feedback_buttonContainer">
+    <div class="select_pragraph">
+        <p>運動お疲れさまでした</p>
+    </div>
+</div>
+
+<div class="select-discription">主に行った種目を教えてください</div>
+
+<form action="/exercise_select" method="post">
+    <div class = "selector">
+        {% set pc_columns = exercise_category|length %}
+        <div class="selector-wrapper">
+            {% for key, cat in exercise_category.items() %}
+            <div class="selector-item">
+                <input type="radio" name="category" id="{{cat.value }}" value="{{cat.value }}"{% if loop.first %}checked{% endif %}>
+                <label for="{{ cat.value }}">
+                    <div class="selector-imgWrapper">
+                        <img src="{{ cat.img }}" alt="{{ cat.value }}">
+                        <div class="selector-box">
+                            <div class="selector-title">{{ cat.説明 }}</div>
+                        </div>
+                    </div>
+                </label>
+            </div>
+            {%endfor%}
+        </div>
+
+        <style>
+            .selector-wrapper {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr); /* 4列 */
+                grid-template-rows: repeat(2, 1fr);   /* 2行 */
+                gap: 10px; /* カードの間隔 */
+            }
+        </style>
+    </div>
+    <div class="feedback_buttonContainer">
+        <button type="submit" class="next_feedback">運動後のフィードバックへ</button>
+    </div>
+    
+</form>
+{% endblock %}

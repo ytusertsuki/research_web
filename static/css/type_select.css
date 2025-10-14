@@ -1,0 +1,197 @@
+.typeSelect_explanation{
+    font-size: 40px;
+}
+
+.typeSelect-container{
+  display: flex;
+  justify-content: center;
+  gap: 30px; /* カード間の余白 */
+  margin-top: 40px;
+}
+
+.typeCard1{
+    width: 46%;
+    height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #657AD2;
+    border: none;
+    border-radius: 33px;
+}
+.typeCard2{
+    width: 46%;
+    height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #82FF85;
+    border: none;
+    border-radius: 33px;
+}
+
+.type_card_title{
+    font-size: 44px;
+}
+
+.type_card_description{
+    margin: 15px;
+    font-size: 22px;
+}
+
+.SessionStart{
+
+  background-color: #CCCFD6;
+  margin: 40px;
+  padding: 1em;
+  border:5px  #CCCFD6; 
+  border-radius: 33px;
+  text-align: center;
+}
+
+.typeCard {
+  position: relative;
+  width: 300px;
+  height: 200px;
+  border-radius: 15px;
+  overflow: hidden;
+  color: white;
+  background-color: #4e7385;
+  font-family: sans-serif;
+  
+}
+
+.card-bg {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-image: url('../img/data.jpg'); /* 写真 */
+  background-size: cover;
+  background-position: center;
+  opacity: 0.3; /* 透過 */
+  z-index: 0;
+}
+
+.card-label {
+  position: absolute;
+  top: 10px; left: 10px;
+  background-color: rgba(0,0,0,0.6);
+  padding: 4px 10px;
+  border-radius: 5px;
+  z-index: 2;
+  font-weight: bold;
+}
+
+.arrow-text {
+  position: absolute;
+  top: 10px; left: 10px;
+  width: calc(100% - 20px);
+  height: calc(100% - 20px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  writing-mode: tb-rl; /* 縦書き風にして矢印に沿わせやすい */
+  font-size: 16px;
+  font-weight: bold;
+  z-index: 1;
+}
+
+/* 矢印は擬似要素で描く */
+.arrow-text::before {
+  content: "↪";
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 40px;
+  color: rgba(255,255,255,0.6);
+}
+
+.card {
+  position: relative;
+  width: 300px;
+  height: 200px;
+  background-color: #acd879; /* ベース色 */
+  border-radius: 12px;
+  overflow: hidden;
+  padding: 20px;
+  color: #fff;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+/* 矢印本体 */
+.card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 150%;
+  height: 2px;             /* 線の太さ */
+  background: #fff;
+  transform: rotate(45deg); /* 左上から右下へ */
+  transform-origin: 0 0;
+}
+
+/* 矢印の先端 */
+.card::before {
+  content: "↘";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  font-size: 24px;
+  color: #fff;
+}
+
+
+
+@media screen and (max-width: 480px) {
+    .typeSelect_explanation{
+        font-size: 20px;
+    }
+    .typeSelect-container{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+    }
+    .type_card_title{
+        margin-top: 20px;
+        font-size: 28px;
+    }
+
+    .type_card_description{
+        margin: 10px;
+        font-size: 14px;
+    }
+    .SessionStart{
+        width: 80%;
+        background-color: #CCCFD6;
+        margin: 20px;
+        padding: 1em;
+        border:5px  #CCCFD6; 
+        border-radius: 33px;
+        text-align: center;
+    }
+
+        .typeCard1{
+        width: 90%;
+        height: 200px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background: #657AD2;
+        border: none;
+        border-radius: 33px;
+    }
+    .typeCard2{
+        width: 90%;
+        height: 200px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background-color: #82FF85;
+        border: none;
+        border-radius: 33px;
+    }
+
+}

@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class="auth_container">
+        <img src="static/img/mucsle.png" alt="login_img" class="auth_img">
+        <div id="auth_form">
+            <div class = switch_button>
+                <div class="switch_container">
+                    <button class="text_button" id = "login_button">ログイン</button>
+                    <div class="border_line1" id = "login_border"></div>
+                </div>
+
+                <div class="switch_container">
+                    <button class="text_button2" id="user_register_button">ユーザー登録</button>
+                    <div class="border_line2" id="user_register_border"></div>
+                </div>
+            </div>
+
+            <form action="/login" method ="post" id = "form_container">
+                <div class="form_area" id="username_wrapper" style="display: none;">
+                    <label for="username">ユーザーネーム</label>
+                    <input type="text" name="username" id="username" class="box_form">
+                </div>
+                <div class="form_area">
+                    <label for="email">メールアドレス</label>
+                    <input type="email" name = "email" class="box_form">
+                </div>
+
+                <div class="form_area">
+                    <label for="password">パスワード</label>
+                    <input type="password" name="password" class="box_form">
+                </div>
+                
+                <button type="submit" class = "button_graphic" id="button_switch">ログインする</button>
+            </form>
+
+        </div>
+
+        <script>
+            const login_button = document.getElementById("login_button");
+            const login_border = document.getElementById("login_border");
+            const user_register_button = document.getElementById("user_register_button");
+            const user_register_border = document.getElementById("user_register_border");
+            const button_text = document.getElementById("button_switch");
+            const usernameWrapper = document.getElementById("username_wrapper");
+
+            login_button.addEventListener("click", () => {
+                usernameWrapper.style.display = "none"; 
+                button_text.innerHTML = "ログインする";
+
+                login_button.style.color = "#000000";
+                login_border.style.color = "#000000";
+                user_register_button.style.color = "#B9BBB8";
+                user_register_border.style.color = "#B9BBB8";
+            });
+
+            user_register_button.addEventListener("click", () => {
+                usernameWrapper.style.display = ""; 
+                button_text.innerHTML = "ユーザー登録する";
+
+                login_button.style.color = "#B9BBB8";
+                login_border.style.color = "#B9BBB8";
+                user_register_button.style.color = "#000000";
+                user_register_border.style.color = "#000000";
+            });
+        </script>
+        <div class="phone_design">
+            <img src="static/img/title_design.png" alt="タイトル">
+        </div>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        <script>
+        {% for category, message in messages %}
+            alert("{{ message }}");
+        {% endfor %}
+        </script>
+    {% endif %}
+    {% endwith %}
+{% endblock %}

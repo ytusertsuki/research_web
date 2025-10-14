@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block content %}
+<a href="{{ url_for('home') }}" class="bck_home">
+    <i class="fa-solid fa-house"></i>
+    <p>ホームへ</p>        
+</a>
+<h1>管理者ダッシュボード</h1>
+
+<h2>ユーザー一覧</h2>
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>ユーザーネーム</th>
+        <th>Email</th>
+    </tr>
+    {% for user in users %}
+    <tr>
+        <td>{{ user.id }}</td>
+        <td>{{ user.username }}</td>
+        <td>{{ user.email }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h2>セッション一覧</h2>
+<table border="1">
+    <tr>
+        <th>セッションID</th>
+        <th>ユーザーID</th>
+        <th>日付</th>
+        <th>メイン感情</th>
+        <th>喜び</th>
+        <th>悲しみ</th>
+    </tr>
+    {% for s in sessions %}
+    <tr>
+        <td>{{ s.id }}</td>
+        <td>{{ s.user_id }}</td>
+        <td>{{ s.session_starttime }}</td>
+        <td>{{ s.emotion_inputs[0].main_emotion if s.emotion_inputs else "" }}</td>
+        <td>{{ s.emotion_inputs[0].joy if s.emotion_inputs else "" }}</td>
+        <td>{{ s.emotion_inputs[0].sadness if s.emotion_inputs else "" }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<!-- CSV出力ボタン -->
+<div style="margin-top:20px; display:flex; gap:10px; flex-wrap:wrap;">
+    <a href="{{ url_for('export_panas') }}" class="csv_button" style="padding:10px 20px; background-color:#4CAF50; color:white; text-decoration:none; border-radius:5px;">
+        PANASスコアを出力
+    </a>
+    <a href="{{ url_for('export_emotions') }}" class="csv_button" style="padding:10px 20px; background-color:#2196F3; color:white; text-decoration:none; border-radius:5px;">
+        感情入力を出力
+    </a>
+    <a href="{{ url_for('export_baseline') }}" class="csv_button" style="padding:10px 20px; background-color:#FF9800; color:white; text-decoration:none; border-radius:5px;">
+        ベースラインを出力
+    </a>
+    <a href="{{ url_for('export_feedback') }}" class="csv_button" style="padding:10px 20px; background-color:#9C27B0; color:white; text-decoration:none; border-radius:5px;">
+        フィードバックを出力
+    </a>
+</div>
+
+{% endblock %}

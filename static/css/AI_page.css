@@ -1,0 +1,191 @@
+.box3-1 {
+   margin: 0 auto 2em; /* 外側の余白（上下と中央配置） */
+   padding: 2em;   /* 内側余白 */
+   border-radius:30px; /*丸みを調整 */
+   background-color:#f9e8e2;
+}
+
+body.AI-page {
+  background-color: #fff7ed; 
+}
+
+#title_AI {
+    display: flex;
+    /* justify-content: center;      */
+    margin-left: 40%;
+    align-items: center;       
+    gap: 10px;                  
+    height: 90px;
+    text-align: center;
+}
+
+#title_AI img {
+    width: 80px;
+    height: auto;
+    object-fit: contain;
+}
+
+#title_AI div {
+    font-size: 70px;
+    line-height: 1;
+}
+
+.AI_comment{
+    text-align: center;
+    font-size:32px;
+}
+
+.fas.fa-heart{
+    color: #FF86E9;
+    font-size: 47px;
+}
+
+.example_contents{
+  margin: 0 auto 2em;  
+  padding: 1em;
+  border-radius:30px;
+  background-color:#B1F7FF;
+  text-align: center;
+}
+
+.example_list{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); 
+  gap: 20px;  
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.example_contents p{
+    font-size: 28px;
+}
+
+.example_button{
+  width: 600px;
+  display: inline-block;
+  padding: 7px 20px;
+  border-radius: 25px;
+  text-decoration: none;
+  color: #000;
+  background-color: #fff;
+  transition: .4s; 
+  font-size: 18px;    
+}
+
+.input_form{
+  margin: 0 auto 2em;  
+  padding: 0.3em;
+  border-radius:30px;
+  background-color:#acdebe;           
+  text-align: center;
+}
+
+.input_explanation{
+    display: flex;
+    align-items: center;    
+    gap: 10px;             
+    justify-content: center; 
+    font-size: 20px;        
+    /* margin: 20px 0; */
+}
+
+.fa-solid.fa-heart-pulse.pulse{
+    font-size: 40px;
+}
+.input_explanation p{
+    font-size: 28px;
+}
+
+.form_textbox{
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+  gap: 10px;           
+}
+
+.form_textbox textarea{
+    width: 80%;
+    height: 90px;
+    border-radius:30px;
+    padding: 15px;
+    font-size: 15px;
+}
+
+#emotion_send{
+  display: inline-block;
+  padding: 0.5em 1em;
+  text-decoration: none;
+  border-radius: 4px;
+  color: #ffffff;
+  background-image:linear-gradient(45deg, #acdebe 0%, #8baaaa 100%);
+  box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.29);
+  border-bottom: solid 3px #c58668;
+  font-size: 22px;
+}
+
+@media screen and (max-width: 480px) {
+  #title_AI{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 5px
+  }
+
+  #title_AI img{
+    width: 60px;
+    height:60px;
+  }
+  #title_AI div{
+    font-size: 40px;
+  }
+  .AI_comment{
+    text-align: center;
+    font-size:20px;
+  }
+  
+  .fa-solid.fa-heart-pulse.pulse{
+    font-size: 25px;
+  }
+  .input_explanation p{
+    font-size: 16px;
+  }
+  .example_list{
+    display: block;
+    gap: 10px;
+  }
+
+  .fas.fa-heart{
+    color: #FF86E9;
+    font-size: 25px;
+  }
+
+  .example_button{
+      width: 80%;
+      display: inline-block;
+      padding: 10px;
+      margin: 5px;
+      border-radius: 25px;
+      text-decoration: none;
+      color: #000;
+      background-color: #fff;
+      transition: .4s; 
+      font-size: 18px;   
+  }
+
+  .example_contents p{
+    font-size: 16px;
+  }
+
+  #emotion_send{
+    display: inline-block;
+    padding: 0.5em 1em;
+    text-decoration: none;
+    border-radius: 4px;
+    color: #ffffff;
+    background-image:linear-gradient(45deg, #acdebe 0%, #8baaaa 100%);
+    box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.29);
+    border-bottom: solid 3px #c58668;
+    font-size: 16px;
+  }
+
+}

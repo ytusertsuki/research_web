@@ -1,0 +1,363 @@
+body.find_exercise {
+  background-color: #1a1a1a; 
+}
+
+.search-display{
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  grid-template-rows: 100px 150px 1fr;
+  grid-template-areas:
+    "filter-sidebar header"  
+    "filter-sidebar filter-icon"
+    "filter-sidebar exercise-card";
+  gap: 10px; /* 各エリアの余白 */
+  height: 100vh;
+  background-color: #1a1a1a;
+  margin: 10px;
+}
+
+.training-filterbar {
+  grid-area: filter-sidebar;
+  display: grid;
+  place-items: center;
+  position: fixed;
+  top: 0;  
+  height: 100vh;
+  padding: 0;
+  margin: 0;
+  
+}
+
+.sidebar-frame{
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+  border: 3px solid #1A5A7F; 
+  border-radius: 33px;
+  background-color: #959292;
+  width: 90%;  
+  height: 98%;
+  overflow-y: auto;   
+  gap: 10px;       
+}
+
+.sidebar-frame a{
+  text-decoration: none;
+  color: #000;
+}
+
+
+.back-home{
+  display: flex;
+  border: 3px solid #000; 
+  border-radius: 33px;
+  background-color: #959292;
+  width: 130px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  margin: 10px;
+}
+
+.filter-accordion {
+  width: 90%;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.accordion-item {
+  border-bottom: 1px solid #ccc;
+}
+
+.accordion-header {
+  display: block;
+  padding: 10px;
+  background: #959292;
+  color: white;
+  cursor: pointer;
+}
+
+.accordion-item input[type="checkbox"] {
+  display: none; /* チェックボックスは見せない */
+}
+
+.accordion-content {
+  display: flex;        
+  flex-direction: column;  
+  gap: 5px;
+  max-height: 0;
+  overflow: hidden;
+  background: #eee;
+  transition: max-height 0.3s ease;
+  padding-left: 10px;
+}
+
+.accordion-item input[type="checkbox"]:checked ~ .accordion-content {
+  max-height: 200px; /* 展開時の高さ */
+  padding: 10px;
+}
+
+.search-header{
+  display: flex;
+  align-items: center;
+  justify-content: space-between; 
+  grid-area: header;
+  background-color: #1d4ed8;
+  border: 3px solid #1A5A7F; 
+  border-radius: 33px;
+  background-color: #959292;
+  margin-top: 10px;
+}
+
+.search_form{
+  display: flex;
+  align-items: center;
+  border: 2px solid #000; 
+  background-color: #959292;
+  border-radius:33px;     
+  padding: 4px;  
+  width: 500px;
+  height: 50px;
+  margin-left: 30px;
+}
+
+.search_form input{
+  flex: 1;                
+  border: none;             
+  outline: none;            
+  color: #1a1a1a;           
+  background-color: #959292;
+  border-radius:33px;    
+  padding: 6px 8px;     
+  font-size: 1rem;
+  width: 500px;
+  height: 45px;
+}
+
+.fileter-category{
+  margin-right: 10px;
+}
+
+.fileter-category button{
+  width: 60px;
+  height: 40px;
+  font-size: 22px;
+  border-radius: 33px;
+  border: #fffb0c;
+}
+
+#all{
+  
+}
+
+#tool{
+
+}
+
+#target{
+
+}
+
+#level{
+
+}
+
+.accordion-label.checked {
+  background: #1A5A7F;
+  color: white;
+  border-radius: 5px;
+  padding: 2px 5px;
+}
+
+
+.filter-contents{
+  grid-area: filter-icon;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;  
+  gap: 40px;          
+  margin: 0 10px;   
+}
+
+.fileter-button label{
+  display: grid;
+  place-content: center;
+  width: 100px;
+  height:100px;
+  border-radius: 50%;
+  background-color: #959292;
+  box-sizing: border-box;
+}
+
+.fileter-button label.checked {
+  color: white;
+  border-radius: 50%;
+  border: 4px solid #007BFF;
+  box-shadow: 0 0 10px rgba(0,0,0,0.5);
+  transition: all 0.2s;
+}
+
+.filter-contents img{
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.filter-contents img.filter-tool{
+  width: 95px;
+  height: 95px;
+}
+
+.training-grid{
+  grid-area: exercise-card;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem; 
+}
+
+.training-card {
+    background-color: white;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease;
+}
+  
+.training-card:hover {
+    transform: translateY(-4px);
+}
+  
+  /* Image */
+.training-image, .menu-image {
+  position: relative;
+  width: 100%;
+  height: 200px;
+}
+
+.training-image img, .menu-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.training-image .category, .menu-image .category {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.category.strength {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.category.cardio {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.category.stretch {
+  background-color: #e0e7ff;
+  color: #3730a3;
+}
+
+.category.yoga {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+/* Content */
+.training-content, .menu-content {
+  padding: 1.5rem;
+}
+
+.training-content h2, .menu-content h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #1f2937;
+}
+
+.info-group {
+  margin-bottom: 1rem;
+}
+
+.info-group:last-of-type {
+  margin-bottom: 1.5rem;
+}
+
+.info-group h3 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #6b7280;
+  margin-bottom: 0.25rem;
+}
+
+.info-group p {
+  font-size: 1rem;
+  color: #1f2937;
+}
+
+.info-group img{
+  width: 50px;
+  height: 50px;
+}
+
+.exercise-info-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.info-text p {
+  font-size: 1rem;
+  color: #1f2937;
+}
+
+.info-icons {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.info-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 0.5rem;
+  object-fit: cover;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease;
+}
+
+.info-icon:hover{
+  transform: scale(1.1);
+}
+  
+  .video-link {
+    display: inline-block;
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.875rem;
+    transition: color 0.2s ease;
+  }
+  
+  .video-link:hover {
+    color: #1d4ed8;
+  }
+  
+  
+.fileter-button label.filter-difficulty{
+  display: none;
+}
+
+.fileter-button label.filter-equip {
+  display: none;
+}

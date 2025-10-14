@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="menu-header">
+    <div class="title-area">
+      <img src="/static/img/LOGO.png" alt="EmoFIT">
+      <h2>EmoFIT</h2>
+    </div>    
+</div>
+
+<div class="dashboard">
+  <!-- サイドバー -->
+  <div class="sidebar">
+    <div class="sidebar-container">
+      <div class="title-area">
+          <img src="/static/img/LOGO.png" alt="EmoFIT">
+          <h2>EmoFIT</h2>
+      </div>    
+
+      <div class="menu-board">
+          <h3 class="menu-title">メニューボード</h3>
+          <div class="menu-table">
+              <a href="{{ url_for('home') }}" class="menu-link">
+                  <i class="fa-solid fa-house"></i>
+                  ホーム
+              </a>
+
+              <a href="{{ url_for('type_select') }}" class="menu-link">
+                  <i class="fa-solid fa-person-running"></i>
+                  AIによる運動提案
+              </a>
+
+              <a href="{{ url_for('record') }}" class="menu-link">
+                  <i class="fa-solid fa-chart-column"></i>
+                  データ閲覧
+              </a>
+
+              <a href="{{ url_for('search') }}" class="menu-link">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                  運動を検索
+              </a>
+          </div>
+      </div>
+
+      <div class="general">
+          <h3 class="menu-title">全般</h3>
+          <div class="menu-table">
+              <a href="{{ url_for('profile') }}" class="menu-link">
+                  <i class="fa-solid fa-circle-user"></i>
+                  プロフィール
+              </a>
+
+              <a href="{{url_for('logout')}}" class="menu-link">
+                  <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                  ログアウト
+              </a>
+              {% if current_user.is_admin %}
+              <a href="{{url_for('admin')}}" class="menu-link">
+                  <i class="fa-solid fa-user-tie"></i>
+                  管理者
+              </a>
+              {%endif%}
+          </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- プロフィール -->
+  <div class="profile-area">
+    <div class="profile-container">
+        <i class="fa-solid fa-circle-user"></i>
+        <p>{{profile_display.name or "太郎"}}</p>
+    </div>
+  </div>
+
+  <!-- サマリー -->
+  <div class="data-top">
+    <div class="samary">
+      <div class="samary-container">
+          <p>直近の感情ログ</p>
+
+          {% if session_pairs %}
+            {% for pair in session_pairs %}
+            <div class="samary-card">
+              <div class="samary-top">
+                <div class="samary-session-label">{{ pair.session_label }}</div>
+                {% if pair.session_time %}
+                  <div class="samary-session-item">
+                    {{ pair.session_time.strftime('%Y-%m-%d %H:%M') }}
+                  </div>
+                {% endif %}
+              </div>
+
+              <div class="samary-body"> 
+                <div class="samary-pre">
+                  <div class="samary-icon">{{ pair.pre.icon }}</div>
+                  <div class="samary-name">{{ pair.pre.name }}</div>
+                </div>
+
+                <div class="samary-arrow">→</div>
+
+                <div class="samary-post">
+                  <div class="samary-icon">{{ pair.post.icon }}</div>
+                  <div class="samary-name">{{ pair.post.name }}</div>
+                </div>
+              </div>
+            </div>
+            {% endfor %}
+          {% else %}
+            <p>まだ感情データがありません。</p>
+          {% endif %}
+      </div>
+    </div>
+
+    <div class="calendar">
+      <div class="calendar-container">
+        <p>運動カレンダー</p>
+        <div class="week-calendar">
+        {% for day in week_data %}
+          <div class="day-box {% if day.is_today %}today{% endif %}">
+            <div class="weekday">{{ day.label }}</div>
+            <div class="date">{{ day.date.strftime('%m/%d') }}</div>
+            {% if day.done %}
+              <div class="calendar-icon">🔥</div>
+            {% else %}
+              <div class="calendar-icon">—</div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 運動を実施 -->
+  <div class="exercise">
+    <a href="{{ url_for('type_select') }}" class="photo-card">
+      <div class="frame">
+        <img class="image" src="/static/img/exercise.jpg" alt="運動" />
+        <div class="icon">
+          <i class="fa-solid fa-person-running"></i>
+        </div>
+        <div class="label">運動を実施</div>
+        <div class="arrow">
+          <div class="arrow-icon">→</div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="app-content">
+    <!-- データ閲覧 -->
+    <div class="top-block">
+      <a href="{{ url_for('record') }}" class="photo-card">
+        <div class="frame">
+          <img class="image" src="/static/img/data.jpg" alt="運動" />
+          <div class="icon">
+            <i class="fa-solid fa-chart-column"></i>
+          </div>
+          <div class="label">記録をみる</div>
+          <div class="arrow">
+            <div class="arrow-icon">→</div>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="bottom-block">
+        <!-- 運動を検索 -->
+        <div class="search">
+          <a  href="{{ url_for('search') }}" class="photo-card">
+            <div class="frame">
+              <img class="image" src="/static/img/search.jpg" alt="運動" />
+              <div class="icon">
+                <i class="fa-solid fa-magnifying-glass"></i>
+              </div>
+              <div class="label">運動を検索</div>
+              <div class="arrow">
+                <div class="arrow-icon">→</div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- プロフィール編集 -->
+        <div class="edit-profile">
+          <a href="{{ url_for('profile') }}" class="photo-card">
+            <div class="frame">
+              <img class="image" src="/static/img/profile.jpg" alt="運動" />
+              <div class="icon">
+                <i class="fa-solid fa-user"></i>
+              </div>
+              <div class="label">プロフィール</div>
+              <div class="arrow">
+                <div class="arrow-icon">→</div>
+              </div>
+            </div>
+          </a>
+        </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

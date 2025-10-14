@@ -1,0 +1,289 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="record-header">
+    <div class="title-area">
+      <img src="/static/img/LOGO.png" alt="EmoFIT">
+      <h2>EmoFIT</h2>
+    </div>    
+    <a href="{{ url_for('home') }}" class="bc_home">
+        <i class="fa-solid fa-house"></i>
+        <p>ホームへ</p>        
+    </a>
+</div>
+
+<div class="record-dashboard">
+    <div class="sidebar">
+        <div class="sidebar-container">
+        <div class="title-area">
+            <img src="/static/img/LOGO.png" alt="EmoFIT">
+            <h2>EmoFIT</h2>
+        </div>    
+
+        <div class="menu-board">
+            <h3 class="menu-title">メニューボード</h3>
+            <div class="menu-table">
+                <a href="{{ url_for('home') }}" class="menu-link">
+                    <i class="fa-solid fa-house"></i>
+                    ホーム
+                </a>
+
+                <a href="{{ url_for('panas') }}" class="menu-link">
+                    <i class="fa-solid fa-person-running"></i>
+                    AIによる運動提案
+                </a>
+
+                <a href="" class="menu-link">
+                    <i class="fa-solid fa-chart-column"></i>
+                    データ閲覧
+                </a>
+
+                <a href="" class="menu-link">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    運動を検索
+                </a>
+            </div>
+        </div>
+
+        <div class="general">
+            <h3 class="menu-title">全般</h3>
+            <div class="menu-table">
+                <a href="{{ url_for('profile') }}" class="menu-link">
+                    <i class="fa-solid fa-circle-user"></i>
+                    プロフィール
+                </a>
+
+                <a href="" class="menu-link">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    ログアウト
+                </a>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <div class="exercise-pichart">
+        <div class="radarChart-container">
+            <p>ワークアウトの内訳</p>
+            <canvas id="pieChart"></canvas>
+        </div>
+
+        <script>
+            const ctx_pi = document.getElementById('pieChart').getContext('2d');
+
+            const data_pi = {
+            labels: {{ labels|tojson }},
+            datasets: [{
+                data:{{ category_data|tojson }},
+                backgroundColor: [
+                    'rgba(255, 99, 132, 0.7)',
+                    'rgba(54, 162, 235, 0.7)',
+                    'rgba(255, 206, 86, 0.7)',
+                    'rgba(75, 192, 192, 0.7)',
+                    'rgba(153, 102, 255, 0.7)',
+                    'rgba(255, 159, 64, 0.7)',
+                    'rgba(255, 102, 255, 0.7)',
+                    'rgba(102, 255, 178, 0.7)',
+                    'rgba(255, 204, 102, 0.7)'
+                ],
+                borderColor: '#959292', // 背景と同化しないグレー境界
+                borderWidth: 2
+            }]
+            };
+
+            const config_pi = {
+            type: 'doughnut',  // ← "pie" に変えると普通の円グラフ
+            data: data_pi,
+            options: {
+                plugins: {
+                legend: {
+                    labels: {
+                    color: 'white' // 凡例文字を白に
+                    }
+                }
+                }
+            }
+            };
+
+            new Chart(ctx_pi, config_pi);
+        </script>
+    </div>
+
+    <div class="emotion-radarchart">
+        <div class="radarChart-container">
+            <p>直近の感情レーダーチャート</p>
+            <canvas id="radarChart"></canvas>
+        </div>
+        
+        <script>
+            const ctx = document.getElementById('radarChart').getContext('2d');
+
+            const data = {
+                labels: ['喜び', '信頼', '恐れ', '驚き', '悲しみ','嫌悪','怒り','期待'],
+                datasets: [{
+                    label: '今日のスコア',
+                    data: {{emotion_scores}},
+                    fill: true,
+                    backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                    borderColor: 'rgba(255, 0, 0, 1)',
+                    pointBackgroundColor: 'rgba(255, 0, 0, 1)',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: 'rgba(255, 0, 0, 1)'
+                }]
+            };
+
+            const config = {
+                type: 'radar',
+                data: data,
+                options: {
+                    scales: {
+                        r: {
+                            min: 0,
+                            max: {{max_score}},
+                            angleLines: { color: 'rgba(255,255,255,0.4)' }, // 放射線
+                            grid: { color: 'rgba(255,255,255,0.4)' },       // 同心円
+                            pointLabels: { color: '#ffffff', font: { size: 14 } }, // ラベル
+                            ticks: {
+                            color: 'rgba(255,255,255,0.7)',               // 目盛り数字
+                            backdropColor: 'transparent'                  // 背景を消す
+                            },
+                        }
+                    }
+                },
+            };
+
+            new Chart(ctx, config);
+        </script>
+    </div>
+
+    <div class="negpos-ratio">
+            <h1>coming soon...</h1>
+    </div>
+
+    <div class="implement-count">
+        <div class="implement-container">
+            <img src="/static/img/sportshoes.svg" alt="スポーツシューズ">
+            <p>ワークアウト完了回数</p>
+        </div>
+        <p class="counter">{{completed_count}}回</p>
+    </div>
+
+    <div class="consecutive-days">
+        <p>連続実行日数</p>
+        <p class="streak-count">{{ streak }} 日</p>
+    </div>
+
+    <div class="emotion-flowchart">
+        <div class="radarChart-container">
+            <p>感情の推移</p>
+            <canvas id="lineChart"></canvas>
+        </div>
+
+
+        <script>
+                const ctx_line = document.getElementById('lineChart').getContext('2d');
+
+                const data_line = {
+                    labels: {{ session_labels|tojson }},
+                    datasets: [
+                        {
+                            label: '喜び',
+                            data: {{ joy_list|tojson }},
+                            borderColor: 'rgba(255, 99, 132, 1)',
+                            backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                            fill: false,
+                            tension: 0.2
+                        },
+                        {
+                            label: '悲しみ',
+                            data: {{ sadness_list|tojson }},
+                            borderColor: 'rgba(54, 162, 235, 1)',
+                            backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                            fill: false,
+                            tension: 0.2
+                        }
+                    ]
+                };
+
+                const config_line = {
+                    type: 'line',
+                    data: data_line,
+                    options: {
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    max: 1,  // emotion_scoreが0~1なら
+                                    ticks: {
+                                        color: 'white' // Y軸の目盛り文字
+                                    },
+                                    grid: {
+                                        color: 'rgba(255, 255, 255, 0.3)' // Y軸グリッド線
+                                    }
+                                },
+                                x: {
+                                    ticks: {
+                                        color: 'white' // X軸の目盛り文字
+                                    },
+                                    grid: {
+                                        color: 'rgba(255, 255, 255, 0.3)' // X軸グリッド線
+                                    }
+                                }
+                            },
+                            plugins: {
+                                legend: {
+                                    labels: {
+                                        color: 'white' // 凡例の文字色
+                                    }
+                                }
+                            }
+                        }
+                };
+
+            new Chart(ctx_line, config_line);
+        </script>
+    </div>
+
+    <div class="change-timeline">
+        <p>感情の変化</p>
+    <div class="prepost-list">
+        {% if session_pairs %}
+        {% for pair in session_pairs %}
+            <div class="prepost-card">
+            <div class="prepost-top">
+                <div class="session-label">{{ pair.session_label }}</div>
+                {% if pair.session_time %}
+                <div class="session-time">{{ pair.session_time.strftime('%Y-%m-%d %H:%M') }}</div>
+                {% endif %}
+            </div>
+
+            <div class="prepost-body">
+                {% if pair.pre.name %}
+                <div class="pre">
+                    <div class="icon">{{ pair.pre.icon }}</div>
+                    <div class="name">{{ pair.pre.name }}</div>
+                </div>
+                {% else %}
+                <div class="pre">
+                    <div class="icon">—</div>
+                </div>
+                {% endif %}
+
+                <div class="arrow">→</div>
+
+                {% if pair.post.name %}
+                <div class="post">
+                    <div class="icon">{{ pair.post.icon }}</div>
+                    <div class="name">{{ pair.post.name }}</div>
+                </div>
+                {% else %}
+                <div class="post">
+                    <div class="icon">—</div>
+                </div>
+                {% endif %}
+            </div>
+            </div>
+        {% endfor %}
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

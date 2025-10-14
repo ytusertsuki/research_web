@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div id = title_AI> 
+    <img src="/static/img/EMOFIT.svg" alt="ロゴ" width="100" height="100">
+    <div>EmoFit</div>
+</div>
+
+<p class = AI_comment>どんな感情も大切です。安心してあなたの気持ちを表現してください。</p>
+
+
+<div class = input_form>
+    <div class = "input_explanation">
+        <i class="fa-solid fa-heart-pulse pulse"></i>
+        <p>今の気持ちを自由に書いてください</p>
+    </div>
+    
+    <form action="{{ url_for('input_text') }}" method = "POST" class="form_textbox">
+        <textarea name="text_form" id="text_form" required></textarea>
+        <button type="submit" id="emotion_send">感情を分析する</button>
+    </form>
+</div>
+
+<div class = example_contents>
+    <i class="fas fa-heart"></i>
+    <p>例文もあるので、参考にしてみてください</p>
+    <div class = example_list>
+        <button class="example_button" value="{{display_sentence[0]}}">"{{display_sentence[0]}}"</button>
+        <button class="example_button" value="{{display_sentence[1]}}">"{{display_sentence[1]}}"</button>
+        <button class="example_button" value="{{display_sentence[2]}}">"{{display_sentence[2]}}"</button>
+        <button class="example_button" value="{{display_sentence[3]}}">"{{display_sentence[3]}}"</button>
+    </div>
+</div>
+
+<script>
+    const gridbutton = document.querySelectorAll(".example_button")
+    const textarea = document.getElementById('text_form');
+
+    gridbutton.forEach(button => {
+        button.addEventListener('click', () => {
+            const value = button.value;
+            textarea.value = value;
+        });
+    });
+
+</script>
+{% endblock %}

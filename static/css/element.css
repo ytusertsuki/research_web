@@ -1,0 +1,272 @@
+body.element {
+  background-color: #fff7ed; 
+}
+
+.recomend_box{
+  margin: 0 auto 2em;
+  padding: 1em;
+  border:5px double #CCCFD6; 
+  border-radius: 33px;
+  text-align: center;
+}
+
+.element_explanation{
+  font-size: 20px;
+}
+.selector-wrapper{
+  display: grid;
+  height: 40%;
+  grid-auto-rows: 1fr; 
+  gap: 10px;
+}
+/* .selector-wrapper{
+  display: none;
+} */
+
+.selector-imgWrapper{
+  position: relative;    
+  width: 100%;
+  height: 300px;         
+  overflow: hidden;       
+}
+
+.selector-imgWrapper img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;  
+  border-radius: 33px;  
+}
+
+.selector-box{
+  position: absolute;
+  display: flex;
+  top: 0;
+  left: 0;
+  width: 60%;            
+  height: 100%;
+  background-color: rgb(61, 61, 60,0.5);
+  border-radius: 33px 0 0 33px ;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+}
+
+.selector-title{
+  font-size: 34px;
+  font: bold;
+  color: #fff;
+}
+
+.selector-item input[type="radio"] {
+  display: none;
+}
+
+.selector-item input[type="radio"]:checked + label {
+  border: 3px solid #007BFF;
+  box-shadow: 0 0 10px rgba(0,123,255,0.5);
+}
+
+.selector-item label {
+  display: block; /* カード全体を囲む */
+  border-radius: 33px;
+  transition: border 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+
+
+.difficulty-wrapper{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    justify-content: center; 
+    gap: 20px;
+    margin: 10px auto;
+}
+
+
+
+.difficulty-imageWrapper{
+  position: relative;    
+  width: 100%;
+  height: 200px;         
+  overflow: hidden;       
+}
+
+.difficulty-imageWrapper img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;  
+  border-radius: 33px;  
+}
+
+.difficulty-box{
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 60%;            
+  height: 100%;
+  background-color: rgba(196, 196, 196, 0.5);
+  border-radius: 33px 0 0 33px ;
+  text-align: center;
+}
+
+.difficulty-title{
+  font-size: 24px;
+  margin: 25px;
+  color: #000;
+  font: bold;
+}
+
+.difficulty-explanation{
+  font-size: 14px;
+  color: #000;
+  font: bold;
+}
+
+.stars{
+  margin: 10px;
+}
+
+.stars i{
+  font-size: 24px;
+}
+.my-star{
+  color: #fffb00;
+}
+.diffculty-item input[type="radio"] {
+  display: none; 
+}
+
+.difficulty-item label {
+  display: block; /* カード全体を囲む */
+  border-radius: 33px;
+  transition: border 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+
+
+.difficulty-item input[type="radio"]:checked + label {
+  border: 3px solid #007BFF;
+  box-shadow: 0 0 10px rgba(0,123,255,0.5);
+}
+.shortcut-wrapper{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: 1fr; 
+}
+
+.shortcut-item{
+    display: flex;
+    margin: 0 auto 2em; 
+    padding: 2em;   
+    border-radius:30px; 
+    background-color:#f9e8e2;
+    width: 70%;
+}
+
+.shortcut-item:hover {
+  background: #fff;
+  color: #ff701e;
+}
+
+.selector-button{
+    text-align: center;
+}
+
+.submit_selector{
+    width: 70%;
+    display: inline-block;
+    padding: 0.3em 1em;
+    text-decoration: none;
+    color: #67c5ff;
+    border: solid 2px #67c5ff;
+    border-radius: 30px;
+    transition: .4s;
+}
+
+
+@media screen and (max-width: 480px) {
+
+  .selector-wrapper{
+      display: grid;
+      grid-template-columns: repeat(2, 1fr) !important;
+      gap: 5px;
+      width: 100%;
+      box-sizing: border-box;
+  }
+
+  .selector-item {
+      width: 100%; /* grid の 1fr に合わせる */
+  }
+
+  .selector-imgWrapper {
+      width: 100%;        /* 親の幅に合わせる */
+      aspect-ratio: 1/1;  /* 正方形を維持 */
+      overflow: hidden;
+  }
+
+  .selector-imgWrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+
+  }
+  .selector-imgWrapper{
+    position: relative;    
+    width: 100%;
+    height: 180px;         
+    overflow: hidden;       
+  }
+  .difficulty-wrapper{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    margin: 10px
+  }
+  
+  .diffculty-item{
+    gap: 10px;
+  }
+  .difficulty-imageWrapper{
+    position: relative;    
+    width: 100%;
+    height: 100px;         
+    overflow: hidden;    
+  }
+
+  .difficulty-box{
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 60%;            
+  height: 100%;
+  background-color: rgba(196, 196, 196, 0.5);
+  border-radius: 33px 0 0 33px ;
+  text-align: center;
+  }
+
+  .difficulty-title{
+    font-size: 18px;
+    margin: 5px;
+    color: #000;
+    font: bold;
+  }
+
+  .difficulty-explanation{
+    font-size: 14px;
+    color: #000;
+    font: bold;
+  }
+
+  .stars{
+    margin: 10px;
+  }
+
+  .stars i{
+    font-size: 24px;
+  }
+  .my-star{
+    color: #fffb00;
+  }
+}

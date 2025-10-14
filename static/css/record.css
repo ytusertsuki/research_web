@@ -1,0 +1,375 @@
+body.record {
+     background-color: #1a1a1a; 
+    }
+
+.record-header{
+  display: none;
+}
+
+.record-dashboard {
+  display: grid;
+  grid-template-columns: 250px 1fr 1fr 1fr;
+  grid-template-rows: 1fr 150px 1fr;
+  grid-template-areas:
+    "sidebar piechart radarchart ratio"
+    "sidebar count days timeline"
+    "sidebar flowchart flowchart timeline";
+  height: 100vh;
+  gap: 10px; /* 各エリアの余白 */
+  background-color: #1a1a1a;
+}
+  
+.exercise-pichart{
+    display: flex;
+    justify-content: center;
+    margin: 5px;
+    margin-top: 10px;
+    grid-area: piechart;
+    border: 3px solid #FF1A1A; 
+    border-radius: 33px;
+    background-color: #959292;
+    text-align: center;
+    box-shadow: 0 0 2px #FF1A1A, 0 0 4px #FF3333, 0 0 6px #FF6666;
+}
+
+.emotion-radarchart{
+    display: flex;
+    justify-content: center;
+    grid-area: radarchart;
+    margin: 5px;  
+    margin-top: 10px;
+    border: 3px solid #FF1A1A; 
+    border-radius: 33px;
+    background-color: #959292;
+    text-align: center;
+    box-shadow: 0 0 2px #FF1A1A, 0 0 4px #FF3333, 0 0 6px #FF6666;
+}
+
+.radarChart-container{
+    width: 90%;
+    height: 90%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.radarChart-container p{
+    font-size: 18px;
+}
+
+.negpos-ratio{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    grid-area: ratio;
+    margin: 5px;
+    margin-top: 10px;
+    border: 3px solid #FF1A1A; 
+    border-radius: 33px;
+    background-color: #959292;
+    text-align: center;
+    box-shadow: 0 0 2px #FF1A1A, 0 0 4px #FF3333, 0 0 6px #FF6666;
+}
+
+.implement-count{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    grid-area: count;
+    margin: 5px;
+    border: 3px solid #FF1A1A; 
+    border-radius: 33px;
+    background-color: #959292;
+    text-align: center;
+    box-shadow: 0 0 2px #FF1A1A, 0 0 4px #FF3333, 0 0 6px #FF6666;
+}
+
+.implement-container{
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.implement-container img{
+    width: 50px;
+    height:50px;
+}
+
+.counter{
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.consecutive-days{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    grid-area: days;
+    margin: 5px;
+    border: 3px solid #FF1A1A; 
+    border-radius: 33px;
+    background-color: #959292;
+    text-align: center;
+    box-shadow: 0 0 2px #FF1A1A, 0 0 4px #FF3333, 0 0 6px #FF6666;
+}
+
+.streak-count{
+    font-size: 24px;
+    font-weight: bold;
+}
+.emotion-flowchart{
+    display: flex;
+    justify-content: center;
+    grid-area: flowchart;
+    margin: 5px;
+    border: 3px solid #FF1A1A; 
+    border-radius: 33px;
+    background-color: #959292;
+    text-align: center;
+    box-shadow: 0 0 2px #FF1A1A, 0 0 4px #FF3333, 0 0 6px #FF6666;
+}
+
+.change-timeline{
+    grid-area: timeline;
+    margin: 5px;
+    border: 3px solid #FF1A1A; 
+    border-radius: 33px;
+    background-color: #959292;
+    text-align: center;
+    box-shadow: 0 0 2px #FF1A1A, 0 0 4px #FF3333, 0 0 6px #FF6666;
+}
+
+.prepost-list {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center; 
+  gap: 16px;
+  padding: 12px;
+}
+
+.prepost-card {
+  background: #959292;
+  color: #fff;
+  border-radius: 16px;
+  padding: 12px;
+  width: 240px;
+  box-shadow: 0 0 6px rgba(255, 26, 26, 0.15);
+  border: 2px solid rgba(255, 26, 26, 0.3);
+}
+
+.prepost-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+  color: #fff;
+}
+
+.prepost-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.pre, .post {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 70px;
+}
+
+.pre .icon {
+  font-size: 2rem; /* emojiや画像のサイズ */
+  margin-bottom: 6px;
+}
+
+.pre .name {
+  font-size: 0.95rem;
+  color: #fff;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  max-width: 110px;
+  text-align: center;
+}
+
+.post .icon {
+  font-size: 2rem; /* emojiや画像のサイズ */
+  margin-bottom: 6px;
+}
+
+.post .name {
+  font-size: 0.95rem;
+  color: #fff;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  max-width: 110px;
+  text-align: center;
+}
+
+.emotion_arrow {
+  font-size: 1.4rem;
+  color: #fff;
+}
+
+.bck_home{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100px;
+    border :1px solid #fff;
+    margin: 5px; /* 外側の余白（上下と中央配置） */
+    padding: 2px;   /* 内側余白 */
+    border-radius:30px; /*丸みを調整 */
+    background-color:#1a1a1a;
+    text-decoration: none;
+}
+
+  /* .menu-header {
+    margin-left: 15px;
+    display: block;
+    height: 50px;
+  }
+
+  .title-area{
+    display: flex;
+    align-items: center;
+    justify-content: left;
+  }
+
+.title-area img{
+    width: 40px;
+    height: 40px;
+    border-radius: 33px;
+}
+
+.title-area h2{
+  font-size: 22px;
+  color: #FFFFFF;
+}
+
+.record-dashboard {
+  display: grid;
+  grid-template-columns:  1fr 1fr ;
+  grid-template-rows: 1fr 1fr 1fr 1fr;
+  grid-template-areas:
+    "piechart radarchart "
+    "flowchart flowchart"
+    "count timeline"
+    "days  timeline";
+  height: auto;
+  gap: 10px; 
+  background-color: #1a1a1a;
+}
+
+  .record-dashboard .sidebar,
+  .record-dashboard .negpos-ratio {
+    display: none;
+  }
+
+  .exercise-pichart {
+    grid-area: piechart;
+}
+
+.emotion-radarchart {
+  grid-area: radarchart;
+}
+
+.negpos-ratio {
+  grid-area: negpos;
+}
+
+.emotion-flowchart {
+  grid-area: flowchart;
+}
+
+.implement-count {
+  grid-area: count;
+}
+
+.change-timeline {
+  grid-area: timeline;
+}
+
+.consecutive-days {
+  grid-area: days;
+} */
+
+@media screen and (max-width: 480px) {
+  .record-header {
+    display: flex;
+    margin-left: 15px;
+    height: 50px;
+  }
+
+  .title-area {
+    display: flex;
+    align-items: center;
+    justify-content: left;
+  }
+
+  .title-area img {
+    width: 40px;
+    height: 40px;
+    border-radius: 33px;
+  }
+
+  .title-area h2 {
+    font-size: 22px;
+    color: #FFFFFF;
+  }
+
+  .bc_home{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100px;
+    border :1px solid #fff;
+    margin: 5px; /* 外側の余白（上下と中央配置） */
+    padding: 2px;   /* 内側余白 */
+    border-radius:30px; /*丸みを調整 */
+    background-color:#1a1a1a;
+    text-decoration: none;
+  }
+  .bc_home i,
+  .bc_home p{
+    color: #fff;
+    font-size: 13px;
+  }
+  .record-dashboard {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    grid-template-areas:
+      "piechart"
+      "radarchart"
+      "flowchart"
+      "count"
+      "days"
+      "timeline";
+    gap: 10px;
+    background-color: #1a1a1a;
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .record-dashboard .sidebar,
+  .record-dashboard .negpos-ratio {
+    display: none;
+  }
+
+  .exercise-pichart { grid-area: piechart; }
+  .emotion-radarchart { grid-area: radarchart; }
+  .emotion-flowchart { grid-area: flowchart; }
+  .implement-count { grid-area: count; }
+  .consecutive-days { grid-area: days; }
+  .change-timeline { grid-area: timeline; }
+}
+
+}

@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block content %}
+<a href="" class="closed_botton">
+    <i class="fa-solid fa-xmark"></i>
+</a>
+<div class="progress-exercise-container">
+    <div class="progress-exercise-bar" id="progress-exercise-bar"></div>
+</div>
+
+<!-- カード -->
+<div class="exercise-card" id="exercise-card">
+    <h3 id="menu-exercise-name"></h3>
+    <div class="video-container">
+        <!-- サムネイル画像 + リンク -->
+        <a id="video-link" href="" target="_blank">
+            <img id="video-thumbnail" src="" alt="動画サムネイル">
+        </a>
+    </div>
+
+
+    <div class="exercise-info">
+        <span id="reps"></span>
+        <span id="set-count"></span>
+    </div>
+    <button class="next-exercise" id="next-btn">次の運動へ</button>
+</div>
+
+<script>
+    const exercises = {{ exercises | tojson }};
+    let currentIndex = 0;
+    let currentSet = 1;
+
+    const menuName = document.getElementById("menu-exercise-name");
+    const videoThumbnail = document.getElementById("video-thumbnail");
+    const videoLink = document.getElementById("video-link");
+    const repsSpan = document.getElementById("reps");
+    const setCount = document.getElementById("set-count");
+    const progressBar = document.getElementById("progress-exercise-bar");
+    const nextBtn = document.getElementById("next-btn");
+
+
+    function updateCard() {
+        if (currentIndex >= exercises.length) {
+            document.getElementById("exercise-card").innerHTML = `
+            <h3>すべての運動が完了しました！</h3>
+            <a href="{{ url_for('after_panas') }}" class="finish-link">運動後のフィードバックへ</a>
+        `;
+            progressBar.style.width = "100%";
+            return;
+        }
+
+        const ex = exercises[currentIndex];
+
+        menuName.textContent = ex.name;
+
+        // サムネイルとリンクを設定
+        const videoId = ex.video_link;
+        videoThumbnail.src = "https://img.youtube.com/vi/" + videoId + "/hqdefault.jpg";
+        videoLink.href = "https://www.youtube.com/watch?v=" + videoId;
+
+        repsSpan.textContent = ex.reps_or_seconds + (ex.use_reps ? "回" : "秒");
+        setCount.textContent = currentSet + " / " + ex.sets + "セット";
+
+        const totalSetsCompleted = exercises.slice(0, currentIndex).reduce((sum, e) => sum + e.sets, 0) + (currentSet - 1);
+        const totalSets = exercises.reduce((sum, e) => sum + e.sets, 0);
+        progressBar.style.width = ((totalSetsCompleted / totalSets) * 100) + "%";
+
+    }
+
+
+    nextBtn.addEventListener("click", () => {
+        const ex = exercises[currentIndex];
+        if (currentSet < ex.sets) {
+            currentSet++;
+        } else {
+            currentIndex++;
+            currentSet = 1;
+        }
+        updateCard();
+    });
+
+    // 初期表示
+    updateCard();
+
+</script>
+
+{% endblock %}

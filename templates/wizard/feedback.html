@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block content %}
+<form action="/feedback" method="POST">
+    {%if type_tag == "A"%}
+        <h2>最後に提案された運動についてのフィードバックお願いします。</h2>
+    {%elif type_tag == "B"%}
+        <h2>最後に自身で行った運動についてのフィードバックお願いします。</h2>
+    {% endif %}
+   
+    <p class="feedback_title">1.提案された運動はどうでしたか？</p>
+    <div class="answer_selectorItem1">
+        <label class="selectorItem1">
+        <input type="radio" name="difficulty" value="楽だった">
+        <p>楽だった</p>
+        </label>
+        <label class="selectorItem1">
+        <input type="radio" name="difficulty" value="ちょうど良かった" checked>
+        <p>ちょうど良かった</p>
+        </label>
+        <label class="selectorItem1">
+        <input type="radio" name="difficulty" value="きつかった">
+        <p>きつかった</p>
+        </label>
+    </div>
+
+    <!-- 質問2 -->
+    <p class="feedback_title">2. 運動は楽しかったですか？</p>
+    <div class="answer_selectorItem2">
+    <label class="selectorItem2">
+        <input type="radio" name="enjoyment" value="全く楽しくなかった" >
+        <p>全く楽しくなかった</p>
+    </label>
+    <label class="selectorItem2">
+        <input type="radio" name="enjoyment" value="あまり楽しくなかった">
+        <p>あまり楽しくなかった</p>
+    </label>
+    <label class="selectorItem2">
+        <input type="radio" name="enjoyment" value="どちらともいえない" checked>
+        <p>どちらともいえない</p>
+    </label>
+    <label class="selectorItem2">
+        <input type="radio" name="enjoyment" value="やや楽しかった">
+        <p>やや楽しかった</p>
+    </label>
+    <label class="selectorItem2">
+        <input type="radio" name="enjoyment" value="とても楽しかった">
+        <p>とても楽しかった</p>
+    </label>
+    </div>
+    <p class="feedback_title">3.運動を終えた今の気分を教えてください。</p>
+    <div class="answer_selectorItem3">
+
+        <label class="selectorItem3">
+            <input type="radio" name="emotion" value="喜び" checked>
+            <i class="fa-solid fa-face-smile-beam"></i>
+            <div class="answer_emotion">喜び</div>
+        </label>
+        <label class="selectorItem3">
+            <input type="radio" name="emotion" value="信頼">
+            <i class="fa-solid fa-face-smile"></i>
+            <div class="answer_emotion">信頼</div>
+        </label>
+        <label class="selectorItem3">
+            <input type="radio" name="emotion" value="恐れ">
+            <i class="fa-solid fa-face-grimace"></i>
+            <div class="answer_emotion">恐れ</div>
+        </label>
+        <label class="selectorItem3">
+            <input type="radio" name="emotion" value="驚き">
+            <i class="fa-solid fa-face-surprise"></i>
+            <div class="answer_emotion">驚き</div>
+        </label>
+        <label class="selectorItem3">
+            <input type="radio" name="emotion" value="悲しみ">
+            <i class="fa-solid fa-face-sad-tear"></i>
+            <div class="answer_emotion">悲しみ</div>
+        </label>
+        <label class="selectorItem3">
+            <input type="radio" name="emotion" value="嫌悪">
+            <i class="fa-solid fa-face-dizzy"></i>
+            <div class="answer_emotion">嫌悪</div>
+        </label>
+        <label class="selectorItem3">
+            <input type="radio" name="emotion" value="怒り">
+            <i class="fa-solid fa-face-angry"></i>
+            <div class="answer_emotion">怒り</div>
+        </label>
+        <label class="selectorItem3">
+            <input type="radio" name="emotion" value="期待">
+            <i class="fa-solid fa-face-laugh-wink"></i>
+            <div class="answer_emotion">期待</div>
+        </label>
+    </div>
+
+    <button type="submit" class="feedback_button">本日の運動セッションはこれで終了です。
+ご協力ありがとうございました。</button>
+</form>
+{% endblock %}

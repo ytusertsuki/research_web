@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="page_title">感情分析結果</h2>
+
+<div class = "AnalysisOfEmo">
+    <img src="/static/img/{{analysis_results[0][0]}}.svg" alt="ロゴ" width="100" height="100">
+    <p>主要感情：{{jp_emotion[0][0]}}</p>
+    <div class="chart-wrap">
+        <div class="chart-title">
+            感情スコア
+        </div>
+        <div id="dashboard-stats" class="chart bars-horizontal brand-primary">
+            {% for emotion, score in jp_emotion %}
+                <div class="row">
+                    <span class="label">{{emotion}}</span>
+                    <div class="bar-wrap">
+                        <div class="bar" data-value="{{score}}"></div>
+                    </div>
+                    <span class="number">{{score}}</span>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        (function($) {
+            function generateBarGraph(wrapper) {
+                // Set Up Values Array
+                var values = [];
+
+                // Get Values and save to Array
+                $(wrapper + ' .bar').each(function(index, el) {
+                values.push($(this).data('value'));
+                });
+
+                // Get Max Value From Array
+                var max_value = Math.max.apply(Math, values);
+
+                // Set width of bar to percent of max value
+                $(wrapper + ' .bar').each(function(index, el) {
+                var bar = $(this),
+                    value = bar.data('value'),
+                    percent = Math.ceil((value / max_value) * 100);
+
+                // Set Width & Add Class
+                bar.width(percent + '%');
+                bar.addClass('in');
+                });
+            }
+
+            // Generate the bar graph on window load...
+            $(window).on('load', function(event) {
+                generateBarGraph('#dashboard-stats');
+            });
+            })(jQuery);
+    </script>
+    <div>
+        <p>送信された文章</p>
+        <div class="sent_text">{{sent_text}}</div>
+    </div>
+
+</div>
+
+
+<!-- <div class="SelectBox">
+    <h2>今の気分、どうしたいですか？</h2>
+    <div class="SelectContents">
+        <div class="PrescriptionType">
+            <div class="circle_border">
+                <i class="fa-solid fa-arrows-rotate"></i>
+            </div>
+            <div class="explanation">気分を切り替えたい</div>
+        </div>
+        <div class="PrescriptionType">
+            <div class="circle_border">
+                <i class="fa-solid fa-hand-holding-heart"></i>
+            </div>
+            <div class="explanation">今の気持ちを維持したい</div>
+        </div>
+        <div class="PrescriptionType">
+            <div class="circle_border">
+                <i class="fa-solid fa-moon"></i>               
+            </div>
+            <div class="explanation">落ち着きたい</div>
+        </div>
+        <div class="PrescriptionType">
+            <div class="circle_border">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+            <div class="explanation">自分の気持ちを深く考えたい</div>
+        </div>
+        <div class="PrescriptionType">
+            <div class="circle_border">
+                <i class="fa-solid fa-person-running"></i>
+            </div>
+            <div class="explanation">なんとなく体を動かしたい</div>
+        </div>
+    </div>
+</div> -->
+{%if type_tag == "A"%}
+    <form action="{{ url_for('select') }}" method="POST" class="SelectBox" id="prescriptionForm">
+    <h2>今の気分、どうしたいですか？</h2>
+    <div class="SelectContents">
+        {%for select in selects%}
+        <label class="PrescriptionType" >
+        <input type="radio" name="prescription" value="{{select.type}}" hidden data-exercise="{{select.exercise}}">
+        <div class="circle_border">
+            <i class="{{select.icon}}"></i>
+        </div>
+        <div class="recomend_label">
+            {{select.label}}
+        </div>
+        <div class="explanationBox">
+            <div class="union"></div>
+            <div class="union-radius"></div>
+            <p>{{select.explanation}}</p>
+        </div>
+            <div class="mask">
+                <div>運動の強度</div>
+                <i class="fa-solid fa-angles-right"></i>
+            </div>
+        </label>
+        {%endfor%}
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                const labels = document.querySelectorAll('.PrescriptionType');
+                const form = document.getElementById('prescriptionForm');
+                const exerciseInput = document.getElementById('exerciseInput');
+
+                labels.forEach(label => {
+                    label.addEventListener('click', function () {
+                    const radio = label.querySelector('input[type="radio"]');
+                    if (radio) {
+                        radio.checked = true;
+
+                        // data-exercise の値を hidden input にセット
+                        exerciseInput.value = radio.dataset.exercise || "";
+
+                        console.log("選ばれた処方:", radio.value);
+                        console.log("選ばれた種目:", exerciseInput.value);
+
+                        setTimeout(() => {
+                        form.submit();
+                        }, 100);
+                    }
+                    });
+                });
+            });
+        </script>
+
+        <input type="hidden" name="exercise" id="exerciseInput">
+    </div>
+    </form>
+{%elif type_tag == "B"%}
+    <a href="/exercise_self" class="nxt_exBtn">運動を実施する</a>
+{% endif %}
+    
+{% endblock %}

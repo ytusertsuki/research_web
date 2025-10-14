@@ -1,0 +1,159 @@
+body.menu_display {
+  background-color: #fff7ed; 
+}
+
+.display-header {
+    position: relative;              /* 子要素の配置基準にする */
+    width: 100%;
+    height: 150px;                   /* ヘッダーの高さ（好みで調整） */
+    background: url("/static/img/escalator.jpg") no-repeat center center;
+    background-size: cover;          /* 画面幅にフィット */
+    border-radius: 8px;              /* 角丸（任意） */
+}
+
+
+.back-element{
+    width: 40px;
+    height: 40px;
+    border-radius: 50px;
+    background-color: #fff;
+    border:1px solid #3c11c9;
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: 10px;
+    left: 10px;  
+    text-decoration: none;
+    z-index: 1;        
+}
+.back-element i{
+    color: #262fcd;
+}
+
+.exercise_menu_description{
+    display: flex;
+    justify-content: space-between;
+}
+
+.exercise_title{
+    font-size: 40px;
+    margin-left: 10%;
+}
+
+.vertical-line {
+    height: 40px; /* 縦棒の高さ */
+    border-left: 2px solid #7F7F7E;; /* 左側に縦線を設定 */
+}
+
+.attributebox{
+    display: flex;
+    text-align: left;
+    gap: 5px;
+    margin-right: 10%;
+    margin-top: 10px;
+}
+
+.exercise_category{
+    font-size: 28px;
+    color: #7F7F7E;
+}
+.exercise_difficulty{
+    font-size: 28px;
+    color: #7F7F7E;
+}
+.exercise_situation{
+    font-size: 28px;
+    color: #7F7F7E;
+}   
+
+.menuContainer{
+    display: block;
+    margin: 10px;
+}
+.menubox{
+    display: flex;
+    justify-content: space-between;
+    margin: 10px;
+}
+
+.menu-name{
+    font-size: 36px;
+    margin-left: 20%;
+}
+
+.setRepBox{
+    display: flex;
+    font-size: 28px;
+    margin-right: 20%;
+    gap: 20px;
+}
+
+.next_box{
+  display: flex;
+  color: black;
+  margin: 0 auto 2em;
+  padding: 1em;
+  border:5px double #CCCFD6; 
+  border-radius: 33px;
+  text-align: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+@media screen and (max-width: 480px) {
+    .exercise_menu_description{
+        display: block;
+    }
+    .exercise_title{
+        font-size: 28px;
+        margin-left: 5%;
+    }
+    .vertical-line {
+        height: 20px; /* 縦棒の高さ */
+        border-left: 2px solid #7F7F7E;; /* 左側に縦線を設定 */
+    }
+
+    .attributebox{
+        display: flex;
+        text-align: left;
+        gap: 5px;
+        margin-left: 5%;
+        margin-top: 10px;
+    }
+
+    .exercise_category{
+        font-size: 14px;
+        color: #7F7F7E;
+    }
+    .exercise_difficulty{
+        font-size: 14px;
+        color: #7F7F7E;
+    }
+    .exercise_situation{
+        font-size: 14px;
+        color: #7F7F7E;
+    }   
+    .menu-name{
+        font-size: 16px;
+        margin-left: 5%;
+    }
+
+    .setRepBox{
+        display: flex;
+        font-size: 14px;
+        margin-right: 5%;
+        gap: 20px;
+    }
+
+    .menuContainer{
+        display: block;
+        margin: 5px;
+    }
+    .menubox{
+        display: flex;
+        justify-content: space-between;
+        margin: 5px;
+    }
+
+
+}

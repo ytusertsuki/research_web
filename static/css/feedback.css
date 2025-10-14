@@ -1,0 +1,196 @@
+body.feedback{
+    background-color: #fff7ed;
+}
+.feedback_title{
+    font-size: 20px;
+    margin-left: 2%;
+}
+
+label {
+  cursor: pointer;
+}
+
+.answer_selectorItem1{
+    display: flex;
+}
+
+.selectorItem1 input,
+.selectorItem2 input,
+.selectorItem3 input {
+  display: none;
+}
+.selectorItem1{
+    width: 30%;
+    margin: 0 auto 2em;
+    padding: 1em;
+    border:5px double #CCCFD6; 
+    border-radius: 33px;
+    gap: 15px;
+    text-align: center;
+}
+
+.selectorItem1 input:checked + p,
+.selectorItem2 input:checked + p {
+  color:#4caf50;
+}
+
+.answer_selectorItem2{
+    display: flex;
+}
+
+.selectorItem2{
+    width: 16%;
+    margin: 0 auto 2em;
+    padding: 1em;
+    border:5px double #CCCFD6; 
+    border-radius: 33px;
+    gap: 10px;
+    text-align: center;
+}
+
+.answer_selectorItem3{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4列、各列は均等 */
+    grid-template-rows: repeat(2, 1fr);
+}
+
+.selectorItem3{
+    width: 100px;
+    height: 100px;
+    display: block;
+    margin: 0 auto 2em;
+    padding: 1em;
+    border:5px double #CCCFD6; 
+    border-radius: 33px;
+    gap: 10px;
+    text-align: center;
+}
+
+.selectorItem3 i{
+    font-size: 60px;
+}
+
+.answer_emotion{
+    font-size: 28px;
+}
+
+.selectorItem3 input[type="radio"]:checked + i,
+.selectorItem3 input[type="radio"]:checked + i + .answer_emotion {
+  color: #4caf50;
+  font-weight: bold;
+}
+
+.feedback_button{
+width: 80%;
+  height: 50px;
+  margin: 0 auto 2em;
+  display: block; /* 中央寄せ */
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #d3c7c2, #978f8c); /* グラデーション */
+  color: #333;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+@media screen and (max-width: 480px) {
+    .feedback_title{
+        font-size: 14px;
+        margin-left: 2%;
+    }
+
+    label {
+    cursor: pointer;
+    }
+
+    .answer_selectorItem1{
+        display: flex;
+    }
+
+    .selectorItem1 input,
+    .selectorItem2 input,
+    .selectorItem3 input {
+    display: none;
+    }
+    .selectorItem1{
+        width: 75px;
+        margin: 0 auto 2em;
+        padding: 1em;
+        border:5px double #CCCFD6; 
+        border-radius: 33px;
+        gap: 5px;
+        text-align: center;
+    }
+
+    .selectorItem1 input:checked + p,
+    .selectorItem2 input:checked + p {
+    color:#4caf50;
+    }
+
+    .answer_selectorItem2{
+        display: flex;
+    }
+
+    .selectorItem2{
+        width: 20px;
+        margin: 0 auto 2em;
+        padding: 1em;
+        border:5px double #CCCFD6; 
+        border-radius: 33px;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .answer_selectorItem3{
+        display: grid;
+        grid-template-columns: repeat(4, 1fr); /* 4列、各列は均等 */
+        grid-template-rows: repeat(2, 1fr);
+    }
+
+    .selectorItem3{
+        width: 50px;
+        height: 50px;
+        display: block;
+        margin: 0 auto 2em;
+        padding: 1em;
+        border:5px double #CCCFD6; 
+        border-radius: 33px;
+        gap: 5px;
+        text-align: center;
+    }
+
+    .selectorItem3 i{
+        font-size: 40px;
+    }
+
+    .answer_emotion{
+        font-size: 14px;
+    }
+
+    .selectorItem3 input[type="radio"]:checked + i,
+    .selectorItem3 input[type="radio"]:checked + i + .answer_emotion {
+    color: #4caf50;
+    font-weight: bold;
+    }
+
+.feedback_button{
+width: 80%;
+  height: 50px;
+  margin: 0 auto 2em;
+  display: block; /* 中央寄せ */
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #d3c7c2, #978f8c); /* グラデーション */
+  color: #333;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+}

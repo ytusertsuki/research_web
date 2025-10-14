@@ -1,0 +1,73 @@
+#timer {
+  border: 1px solid black;
+  padding: 10px;
+  font-size: 36px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.self_explain{
+  font-size: 22px;
+}
+.timer_button_container{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: 10px;
+}
+
+.timer_button {
+background: #2d3436;
+border: none;
+border-radius: 8px;
+color: white;
+cursor: pointer;
+font-size: 16px;
+font-weight: 600;
+padding: 15px 30px;
+transition: all 0.3s ease;
+box-shadow: 0 4px 15px rgba(45, 52, 54, 0.3);
+}
+.timer_button:hover {
+box-shadow: 0 8px 25px rgba(45, 52, 54, 0.5);
+transform: translateY(-2px);
+}
+
+.anounce_container{
+    display: block;
+    margin: 0 auto 2em;
+    padding: 1em;
+    border:5px double #CCCFD6; 
+    border-radius: 33px;
+    gap: 10px;
+    text-align: center;
+}
+
+@media screen and (max-width: 480px) {
+  #timer {
+  border: 1px solid black;
+  padding: 10px;
+  font-size: 36px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.self_explain{
+  font-size: 14px;
+}
+.timer_button {
+background: #2d3436;
+border: none;
+border-radius: 8px;
+color: white;
+cursor: pointer;
+font-size: 12px;
+font-weight: 600;
+padding: 15px 30px;
+transition: all 0.3s ease;
+box-shadow: 0 4px 15px rgba(45, 52, 54, 0.3);
+}
+}

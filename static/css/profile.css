@@ -1,0 +1,323 @@
+body.profile {
+  background-color: #1a1a1a; 
+}
+
+.profile-dashboard{
+    background-color: #1a1a1a;
+}
+
+.grid-container{
+    display: grid;
+    grid-template-rows: 250px 150px 1fr;
+    width: 100%;
+    height: 100vh;
+}
+
+
+
+.portfolio-picture{
+    position: relative;
+}
+
+#iconPreview{
+    width: 120px;       /* 好きなサイズに調整 */
+    height: 120px;
+    border-radius: 50%; /* これで正円になる */
+    object-fit: cover;  /* 画像が潰れないように中央トリミング */
+    border: 3px solid #0ff; /* ネオン風の枠線 */
+    cursor: pointer;
+    position: absolute;
+    top: 20%;
+    left: 50%;          
+    transform: translateX(-50%);
+    box-shadow: 0 0 5px #0ff, 0 0 10px #0ff, 0 0 20px #00f, 0 0 40px #f0f;
+}
+
+#iconUpload{
+    display: none;
+    position: absolute;
+    top: 20%;
+    left: 50%;          
+    transform: translateX(-50%);      
+}
+
+.nickname{
+    display: block;
+    text-align: center;
+    position: absolute;
+    top: 65%;
+    left: 50%;          
+    transform: translateX(-50%);
+}
+
+.nickname h3{
+    color: #FFFFFF;
+    margin-top: 13px;
+    margin-bottom: 3px;
+}
+
+.nickname p{
+    font-size: 26px;
+    color: #FFFFFF;
+    margin: 2px;
+}
+
+.back-button{
+    width: 40px;
+    height: 40px;
+    border-radius: 50px;
+    border:1px solid #FFFFFF;
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: 10px;
+    left: 10px;  
+    text-decoration: none;
+    z-index: 1;        
+}
+
+.back-button i{
+    font-size: 25px;
+    color: #ffffff;
+}
+
+.foot{
+    position: absolute;  
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%; 
+    pointer-events: none;
+    z-index: 0;      
+}
+
+[id^="left-foot"] {
+    width: 75px;
+    height: 75px;
+    border-radius: 50px;
+    position: absolute;
+}
+
+[id^="right-foot"] {
+    width: 75px;
+    height: 75px;
+    border-radius: 50px;
+    position: absolute;
+}
+
+#left-foot1 { top: 170px; left: 30%; }
+#left-foot2 { top: 110px; left: 33%; }
+#left-foot3 { top: 40px; left: 36%; }
+#left-foot4 { top: -20px; left: 38%;}
+#right-foot1 { top: 160px; left: 35%;}
+#right-foot2 { top: 90px; left: 38%;}
+#right-foot3 { top: 20px; left: 41%; }
+#right-foot4 { top: -40px; left: 43%; }
+
+.user-status{
+    display: grid;
+    place-items: center;
+}
+
+.status-box{
+    width: 90%;
+    height: 90%;
+    border: 3px solid #00ffff;
+    border-radius: 33px;
+    background-color: #959292;
+    text-align: center; 
+    display: block;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 4px #0ff, 0 0 8px #0ff, 0 0 12px #00f, 0 0 16px #f0f;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+.status-content{
+    display: block;    
+}
+
+.user-content{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+.user-info-container{
+    display: grid;
+    place-items: center;
+    margin: 10px;
+}
+
+.body-info-container{
+    display: grid;
+    place-items: center;
+    margin: 10px;
+}
+
+.award-container{
+    display: grid;
+    place-items: center;
+    margin: 10px;
+}
+
+.info-container{
+    width: 90%;
+    height: 90%;
+    border: 3px solid #0ff;
+    border-radius: 33px;
+    background-color: #959292;
+    text-align: center; 
+    display: block;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: 0 0 5px #0ff, 0 0 10px #0ff, 0 0 20px #00f, 0 0 40px #f0f;
+}
+
+.content-info{
+    color: #FFFFFF;
+    font-size: 18px;
+}
+
+.content-info div{
+    margin: 5px;
+}
+
+.info-title{
+    font-size: 24px;
+    color: #FFFFFF;
+    margin: 10px;
+}
+
+.content-value{
+    font-size: 22px;
+    margin: 10px;
+}
+
+.edit_button{
+    width: 50px;
+    height: 30px;
+    position: absolute;
+    font-size: 18px;
+    top: 10px;
+    left: 80%;
+    color: #FFFFFF;
+    border: 1px solid #FFFFFF;
+    background-color: #959292;    
+    border-radius: 33px;
+    display: grid;
+    place-items: center;
+}
+
+
+.save_button{
+    width: 50px;
+    height: 30px;
+    position: absolute;
+    font-size: 18px;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #ffffff;
+    border: 1px solid #FFFFFF;
+    background-color: #959292;
+    border-radius: 33px;
+    display: grid;
+    place-items: center;
+}
+
+@media screen and (max-width: 480px) {
+    .grid-container{
+        display: grid;
+        grid-template-rows: 250px 150px 300px;
+        width: 100%;
+        height: 100vh;
+    }
+    .foot{
+        display: none;
+    }
+    #iconPreview{
+        width: 80px;       /* 好きなサイズに調整 */
+        height: 80px;
+        border-radius: 50%; /* これで正円になる */
+        object-fit: cover;  /* 画像が潰れないように中央トリミング */
+        border: 3px solid #0ff; /* ネオン風の枠線 */
+        cursor: pointer;
+        position: absolute;
+        top: 20%;
+        left: 50%;          
+        transform: translateX(-50%);
+        box-shadow: 0 0 5px #0ff, 0 0 10px #0ff, 0 0 20px #00f, 0 0 40px #f0f;
+    }
+    .nickname{
+        display: block;
+        text-align: center;
+        position: absolute;
+        top: 50%;
+        left: 50%;          
+        transform: translateX(-50%);
+    }
+
+    .nickname h3{
+        font-size: 18px;
+        color: #FFFFFF;
+        margin-top: 13px;
+        margin-bottom: 3px;
+    }
+
+    .nickname p{
+        font-size: 15px;
+        color: #FFFFFF;
+        margin: 2px;
+    }
+
+    .info-title{
+        font-size: 15px;
+        color: #FFFFFF;
+        margin: 10px;
+    }
+
+    .content-value{
+        font-size: 12px;
+        margin: 10px;
+    }
+
+    .edit_button{
+        width: 50px;
+        height: 20px;
+        position: absolute;
+        font-size: 12px;
+        top: 80%;
+        left: 50%;
+        transform: translateX(-50%);
+        color: #FFFFFF;
+        border: 1px solid #FFFFFF;
+        background-color: #959292;    
+        border-radius: 33px;
+        display: grid;
+        place-items: center;
+    }
+
+    .content-value input{
+        width: 80%;
+        height: 10px;
+        font-size: 10px;
+    }
+
+    .save_button{
+        width: 50px;
+        height: 20px;
+        position: absolute;
+        font-size: 12px;
+        bottom: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: #ffffff;
+        border: 1px solid #FFFFFF;
+        background-color: #959292;
+        border-radius: 33px;
+        display: grid;
+        place-items: center;
+    }
+}

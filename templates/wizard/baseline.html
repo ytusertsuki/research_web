@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<form action="/baseline" method="POST">
+    <h2></h2>
+    
+    <!-- 質問2 -->
+    <p class="feedback_title">1.現在の体調を総合的に評価してください。</p>
+    <p class="feedback_title">(疲労感・だるさ・集中力・気分などを総合して)</p>
+    <div class="answer_selectorItem2">
+        <label class="selectorItem2">
+            <input type="radio" name="condition" value="1">
+            <p>とても悪い</p>
+        </label>
+        <label class="selectorItem2">
+            <input type="radio" name="condition" value="2">
+            <p>やや悪い</p>
+        </label>
+        <label class="selectorItem2">
+            <input type="radio" name="condition" value="3" checked>
+            <p>普通</p>
+        </label>
+        <label class="selectorItem2">
+            <input type="radio" name="condition" value="4">
+            <p>やや良い</p>
+        </label>
+        <label class="selectorItem2">
+            <input type="radio" name="condition" value="5">
+            <p>とても良い</p>
+        </label>
+    </div>
+
+    <p class="feedback_title">2.昨晩の睡眠時間を教えてください。</p>
+    <div class="answer_selectorItem2">
+        <label class="selectorItem2">
+            <input type="radio" name="Sleeptime" value="4.5" >
+            <p>5時間未満</p>
+        </label>
+        <label class="selectorItem2">
+            <input type="radio" name="Sleeptime" value="5.5">
+            <p>5〜6時間</p>
+        </label>
+        <label class="selectorItem2">
+            <input type="radio" name="Sleeptime" value="6.5" checked>
+            <p>6〜7時間</p>
+        </label>
+        <label class="selectorItem2">
+            <input type="radio" name="Sleeptime" value="7.5">
+            <p>7〜8時間</p>
+        </label>
+        <label class="selectorItem2">
+            <input type="radio" name="Sleeptime" value="8.5">
+            <p>8時間以上</p>
+        </label>
+    </div>
+ 
+    <button type="submit" class="feedback_button">送信</button>
+</form>
+
+{% endblock %}

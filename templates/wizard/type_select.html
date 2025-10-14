@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="typeSelect_explanation">指定された運動方式を選択してください。</div>
+<form action="/type_select" method="POST" class="typeSelect-container">
+  <button type="submit" name="action" value="A" class="typeCard1">
+    <div class="type_card_title">提案型(A)</div>
+    <div class="type_card_description">
+      感情を軸とした運動を提案します。  
+        運動種目はシステムが選びます。
+    </div>
+    <div class="SessionStart">セッションを開始→</div>
+  </button>
+
+  <button type="submit" name="action" value="B" class="typeCard2">
+    <div class="type_card_title">自己選択型(B)</div>
+    <div class="type_card_description">
+       個人で行えるトレーニングを自由に選べます。
+       スポーツや集団で行う運動は含まれません
+    </div>
+    <div class="SessionStart">セッションを開始→</div>
+  </button>
+
+  <!-- <div class="typeCard">
+  <div class="card-label">提案型</div>
+  <div class="card-bg"></div>
+  <div class="arrow-text">
+    感情を軸とした運動を提案
+  </div>
+</div> -->
+</form>
+
+{% endblock %}

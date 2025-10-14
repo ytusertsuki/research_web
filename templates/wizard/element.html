@@ -1,0 +1,225 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="recomend_box">
+    <h2>{{exercise}}で{{explanation}}</h2>
+</div>
+
+<h1 class="element_explanation">運動を行う環境を選んでください。</h1>
+<form action="/element" method="post">
+    <div class = "selector">
+        {% set pc_columns = place_list|length %}
+        <div class="selector-wrapper">
+            {%for place in place_list%}
+            <div class="selector-item">
+                <input type="radio" name="situation" id="{{ places[place].value }}" value="{{ places[place].value }}" {% if loop.first %}checked{% endif %}>
+                <label for="{{ places[place].value }}">
+                    <div class="selector-imgWrapper">
+                        <img src="{{ places[place].img }}" alt="{{ places[place].value }}">
+                        <div class="selector-box">
+                            <div class="selector-title">{{ places[place].説明 }}</div>
+                        </div>
+                    </div>
+                </label>
+            </div>
+            {%endfor%}
+        </div>
+        
+        <style>
+            .selector-wrapper {
+                display: grid;
+                grid-template-columns: repeat({{ pc_columns }}, 1fr); /* HTML内ならOK */
+                gap: 10px;
+            }
+
+            @media screen and (max-width: 480px) {
+                .selector-wrapper {
+                    grid-template-columns: repeat(2, 1fr); /* スマホは固定 */
+                }
+            }
+        </style>
+
+
+    <h1 class="element_explanation">強度の設定</h1>
+    <div class="difficulty-selector">
+        <div class="difficulty-wrapper">
+            <div class="difficulty-item">
+                <input type="radio" name="diffculty-radio" value="未経験" id="inexperienced" checked>
+                <label for="inexperienced">
+                    <div class="difficulty-imageWrapper">
+                        <img src="/static/img/selector_img/difficulty1IMG.jpg" alt="未経験">
+                        <div class="difficulty-box">
+                            <div class="difficulty-title">運動未経験</div>
+                            <div class="difficulty-explanation">～普段運動習慣がない人～</div>
+                            <div class="stars">
+                                <i class="fa-solid fa-star my-star"></i>
+                                <i class="fa-regular fa-star"></i>
+                                <i class="fa-regular fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </label>
+            </div>
+
+            <div class="difficulty-item">
+                <input type="radio" name="diffculty-radio" value="初級" id="beginner">
+                <label for="beginner">
+                    <div class="difficulty-imageWrapper">
+                        <img src="/static/img/selector_img/difficulty2IMG.jpg" alt="初級">
+                        <div class="difficulty-box">
+                            <div class="difficulty-title">初級</div>
+                            <div class="difficulty-explanation">～週一で運動をする人～</div>
+                            <div class="stars">
+                                <i class="fa-solid fa-star my-star"></i>
+                                <i class="fa-solid fa-star my-star"></i>
+                                <i class="fa-regular fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </label>
+            </div>
+
+            <div class="difficulty-item">
+                <input type="radio" name="diffculty-radio" value="中級" id="intermediate">
+                <label for="intermediate">
+                    <div class="difficulty-imageWrapper">
+                        <img src="/static/img/selector_img/difficulty3IMG.jpg" alt="中級">
+                        <div class="difficulty-box">
+                            <div class="difficulty-title">中級</div>
+                            <div class="difficulty-explanation">～普段運動を行う人～</div>
+                            <div class="stars">
+                                <i class="fa-solid fa-star my-star"></i>
+                                <i class="fa-solid fa-star my-star"></i>
+                                <i class="fa-solid fa-star my-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </label>    
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="selector-button">
+        <button type = "submit" class = "submit_selector">運動メニューの提案へ</button>
+    </div>
+    
+</form>
+
+<script>
+    const nap_shortcut = document.getElementById("nap-shortcut");
+    const desk_shortcut = document.getElementById("desk-shortcut"); 
+    const room_shortcut = document.getElementById("room-shortcut");
+    const sit_shortcut = document.getElementById("sit-shortcut");
+    const effort_shortcut = document.getElementById("effort-shortcut"); 
+    const challenge_shortcut = document.getElementById("challenge-shortcut");
+    const itemCheckboxes = document.querySelectorAll('.itemCheckbox');
+    const difficultyRadios = document.querySelectorAll('input[name="diffculty-radio"]'); 
+    function checkSelection() {
+
+    nap_shortcut.addEventListener("click",()=>{
+        itemCheckboxes.forEach((checkbox) => {
+            checkbox.checked = false;
+        });
+
+        itemCheckboxes.forEach((checkbox) => {
+            if (checkbox.value === "器具なし" || checkbox.value === "ペットボトル") {
+                checkbox.checked = true;
+            }
+        });
+
+        difficultyRadios.forEach((radio) => {
+            radio.checked = (radio.value === "初級");
+        });
+    })
+    desk_shortcut.addEventListener("click",()=>{
+        itemCheckboxes.forEach((checkbox) => {
+            checkbox.checked = false;
+        });
+
+        itemCheckboxes.forEach((checkbox) => {
+            if (checkbox.value === "椅子" || checkbox.value === "ペットボトル") {
+                checkbox.checked = true;
+            }
+        });
+
+        difficultyRadios.forEach((radio) => {
+            radio.checked = (radio.value === "初級");
+        });
+    })
+    room_shortcut.addEventListener("click",()=>{
+        itemCheckboxes.forEach((checkbox) => {
+            checkbox.checked = false;
+        });
+
+        itemCheckboxes.forEach((checkbox) => {
+            if (checkbox.value === "器具なし" || checkbox.value === "壁" || checkbox.value === "椅子") {
+                checkbox.checked = true;
+            }
+        });
+
+        difficultyRadios.forEach((radio) => {
+            radio.checked = (radio.value === "初級");
+        });
+    })
+    sit_shortcut.addEventListener("click",()=>{
+        itemCheckboxes.forEach((checkbox) => {
+            checkbox.checked = false;
+        });
+
+        itemCheckboxes.forEach((checkbox) => {
+            if (checkbox.value === "椅子") {
+                checkbox.checked = true;
+            }
+        });
+
+        difficultyRadios.forEach((radio) => {
+            radio.checked = (radio.value === "初級");
+        });
+    })
+    effort_shortcut.addEventListener("click",()=>{
+        itemCheckboxes.forEach((checkbox) => {
+            checkbox.checked = false;
+        });
+
+        itemCheckboxes.forEach((checkbox) => {
+            if (checkbox.value === "器具なし") {
+                checkbox.checked = true;
+            }
+        });
+
+        difficultyRadios.forEach((radio) => {
+            radio.checked = (radio.value === "中級");
+        });
+    })
+    challenge_shortcut.addEventListener("click",()=>{
+        itemCheckboxes.forEach((checkbox) => {
+            checkbox.checked = false;
+        });
+
+        itemCheckboxes.forEach((checkbox) => {
+            if (checkbox.value === "器具なし" ) {
+                checkbox.checked = true;
+            }
+        });
+
+        difficultyRadios.forEach((radio) => {
+            radio.checked = (radio.value === "上級");
+        });
+    })
+    document.getElementById("elementForm").addEventListener("submit", function(e) {
+    const radios = document.getElementsByName("situation");
+    let selected = false;
+        for (const r of radios) {
+            if (r.checked) {
+                selected = true;
+                break;
+            }
+        }
+
+        if (!selected) {
+            e.preventDefault();  // 送信を止める
+            alert("器具の選択をしてください");  // 警告メッセージ
+        }
+    });
+</script>
+{% endblock %}
