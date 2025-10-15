@@ -11,7 +11,7 @@ from collections import Counter
 from sqlalchemy import func
 from sqlalchemy.orm import joinedload
 from functools import wraps
-import csv
+import os
 
 app = Flask(__name__)
 app.secret_key = 'your_secret_key'
@@ -24,9 +24,14 @@ login_manager.login_view = "login"
 def load_user(user_id):
     return User.query.get(int(user_id))
 
-app.config['SQLALCHEMY_DATABASE_URI'] = r"sqlite:///C:/Users/yuchi/Desktop/研究室/research_web/database/panas.db"
+app.config['SQLALCHEMY_DATABASE_URI'] = (
+    f"postgresql://{os.environ['research_db_cu3d_user']}:"
+    f"{os.environ['YEXV2VYq2sZnPTgDU75RzGlgLqjJ4AK0']}@"
+    f"{os.environ['dpg-d3nmqks9c44c73edp87g-a']}:"
+    f"{os.environ['5432']}/"
+    f"{os.environ['research_db']}"
+)
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
-
 db.init_app(app)
 
 

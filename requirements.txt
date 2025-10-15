@@ -6,3 +6,4 @@ pandas
 torch
 transformers
 gunicorn
+psycopg2-binary
