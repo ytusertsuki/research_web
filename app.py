@@ -34,65 +34,74 @@ db.init_app(app)
 #     db.create_all()
 #     print("✅ SQLite データベースとテーブルを作成しました！")
 
-df = pd.read_excel("exercise_master.xlsx",sheet_name="Exercise")
-df1 = pd.read_excel("exercise_master.xlsx",sheet_name="ExerciseTemplate")
-df2 = pd.read_excel("exercise_master.xlsx",sheet_name="ExerciseTemplateItem")
-df3 = pd.read_excel("exercise_master.xlsx",sheet_name="SetIntensityParameter")
 
+EXCEL_FILE = "exercise_master.xlsx"
 
-with app.app_context(): 
-    db.drop_all()
-    db.create_all()
+def init_db():
+    with app.app_context():
+        # テーブルがなければ作成
+        db.create_all()
 
-    # Exercise
-    for _, row in df.iterrows():
-        exercise = Exercise(
-            id=int(row["id"]),
-            menu_name=row["menu_name"],
-            category=row["category"],
-            target_area=row["body_part"],
-            equipment=row["equipment"],
-            video_link=row["video_link"] if not pd.isna(row["video_link"]) else None,
-            description=row["description"] if not pd.isna(row["description"]) else None,
-            use_reps=bool(row.get("use_reps", False)),
-            use_seconds=bool(row.get("use_seconds", False))
-        )
-        db.session.merge(exercise) 
+        # Exercise テーブルが空なら初回投入
+        if Exercise.query.first() is None:
+            # Excel 読み込み
+            df_exercise = pd.read_excel(EXCEL_FILE, sheet_name="Exercise")
+            df_template = pd.read_excel(EXCEL_FILE, sheet_name="ExerciseTemplate")
+            df_setitem = pd.read_excel(EXCEL_FILE, sheet_name="ExerciseTemplateItem")
+            df_intensity = pd.read_excel(EXCEL_FILE, sheet_name="SetIntensityParameter")
 
-    # ExerciseTemplate
-    for _, row in df1.iterrows():
-        exercise_templates = ExerciseTemplate(
-            id=int(row["id"]),
-            name=row["name"],
-            type=row["type"],
-            situation=row["situations"],
-            difficulty = row["difficulty"]
-        )
-        db.session.merge(exercise_templates)
+            # Exercise
+            for _, row in df_exercise.iterrows():
+                exercise = Exercise(
+                    id=int(row["id"]),
+                    menu_name=row["menu_name"],
+                    category=row["category"],
+                    target_area=row["body_part"],
+                    equipment=row["equipment"],
+                    video_link=row["video_link"] if not pd.isna(row["video_link"]) else None,
+                    description=row["description"] if not pd.isna(row["description"]) else None,
+                    use_reps=bool(row.get("use_reps", False)),
+                    use_seconds=bool(row.get("use_seconds", False))
+                )
+                db.session.merge(exercise)
 
-    # ExerciseSetItem
-    for _, row in df2.iterrows():
-        template_item = ExerciseSetItem(
-            id=int(row["id"]),
-            template_id=int(row["template_id"]),
-            exercise_id=int(row["exercise_id"]),
-            order_in_set=int(row["order_in_set"])
-        )
-        db.session.merge(template_item)
+            # ExerciseTemplate
+            for _, row in df_template.iterrows():
+                template = ExerciseTemplate(
+                    id=int(row["id"]),
+                    name=row["name"],
+                    type=row["type"],
+                    situation=row["situations"],
+                    difficulty=row["difficulty"]
+                )
+                db.session.merge(template)
 
-    # SetIntensityParameter
-    for _, row in df3.iterrows():
-        intensity = SetIntensityParameter(
-            id=int(row["id"]),
-            template_id=int(row["template_id"]),
-            strength=row["strength"],
-            default_reps=int(row["default_reps"]) if not pd.isna(row["default_reps"]) else None,
-            default_seconds=int(row["default_seconds"]) if not pd.isna(row["default_seconds"]) else None,
-            default_sets=int(row["default_sets"]) if not pd.isna(row["default_sets"]) else None,
-        )
-        db.session.merge(intensity)
+            # ExerciseSetItem
+            for _, row in df_setitem.iterrows():
+                item = ExerciseSetItem(
+                    id=int(row["id"]),
+                    template_id=int(row["template_id"]),
+                    exercise_id=int(row["exercise_id"]),
+                    order_in_set=int(row["order_in_set"])
+                )
+                db.session.merge(item)
 
-    db.session.commit()
+            # SetIntensityParameter
+            for _, row in df_intensity.iterrows():
+                intensity = SetIntensityParameter(
+                    id=int(row["id"]),
+                    template_id=int(row["template_id"]),
+                    strength=row["strength"],
+                    default_reps=int(row["default_reps"]) if not pd.isna(row["default_reps"]) else None,
+                    default_seconds=int(row["default_seconds"]) if not pd.isna(row["default_seconds"]) else None,
+                    default_sets=int(row["default_sets"]) if not pd.isna(row["default_sets"]) else None,
+                )
+                db.session.merge(intensity)
+
+            db.session.commit()
+            print("初回データ投入完了")
+        else:
+            print("データベースに既存データがあります。Excel 読み込みはスキップします。")
 
 def admin_required(f):
     @wraps(f)
@@ -1582,4 +1591,5 @@ def search():
 def thank_you():
     return "ご回答ありがとうございました！"
 if __name__ == "__main__":
+    init_db()
     app.run(debug=True)
