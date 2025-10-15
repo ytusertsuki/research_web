@@ -7,3 +7,4 @@ torch
 transformers
 gunicorn
 psycopg2-binary
+openpyxl
