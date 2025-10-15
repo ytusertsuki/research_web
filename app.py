@@ -34,65 +34,65 @@ db.init_app(app)
 #     db.create_all()
 #     print("✅ SQLite データベースとテーブルを作成しました！")
 
-# df = pd.read_excel("exercise_master.xlsx",sheet_name="Exercise")
-# df1 = pd.read_excel("exercise_master.xlsx",sheet_name="ExerciseTemplate")
-# df2 = pd.read_excel("exercise_master.xlsx",sheet_name="ExerciseTemplateItem")
-# df3 = pd.read_excel("exercise_master.xlsx",sheet_name="SetIntensityParameter")
+df = pd.read_excel("exercise_master.xlsx",sheet_name="Exercise")
+df1 = pd.read_excel("exercise_master.xlsx",sheet_name="ExerciseTemplate")
+df2 = pd.read_excel("exercise_master.xlsx",sheet_name="ExerciseTemplateItem")
+df3 = pd.read_excel("exercise_master.xlsx",sheet_name="SetIntensityParameter")
 
 
-# with app.app_context(): 
-#     db.drop_all()
-#     db.create_all()
+with app.app_context(): 
+    db.drop_all()
+    db.create_all()
 
-#     # Exercise
-#     for _, row in df.iterrows():
-#         exercise = Exercise(
-#             id=int(row["id"]),
-#             menu_name=row["menu_name"],
-#             category=row["category"],
-#             target_area=row["body_part"],
-#             equipment=row["equipment"],
-#             video_link=row["video_link"] if not pd.isna(row["video_link"]) else None,
-#             description=row["description"] if not pd.isna(row["description"]) else None,
-#             use_reps=bool(row.get("use_reps", False)),
-#             use_seconds=bool(row.get("use_seconds", False))
-#         )
-#         db.session.merge(exercise) 
+    # Exercise
+    for _, row in df.iterrows():
+        exercise = Exercise(
+            id=int(row["id"]),
+            menu_name=row["menu_name"],
+            category=row["category"],
+            target_area=row["body_part"],
+            equipment=row["equipment"],
+            video_link=row["video_link"] if not pd.isna(row["video_link"]) else None,
+            description=row["description"] if not pd.isna(row["description"]) else None,
+            use_reps=bool(row.get("use_reps", False)),
+            use_seconds=bool(row.get("use_seconds", False))
+        )
+        db.session.merge(exercise) 
 
-#     # ExerciseTemplate
-#     for _, row in df1.iterrows():
-#         exercise_templates = ExerciseTemplate(
-#             id=int(row["id"]),
-#             name=row["name"],
-#             type=row["type"],
-#             situation=row["situations"],
-#             difficulty = row["difficulty"]
-#         )
-#         db.session.merge(exercise_templates)
+    # ExerciseTemplate
+    for _, row in df1.iterrows():
+        exercise_templates = ExerciseTemplate(
+            id=int(row["id"]),
+            name=row["name"],
+            type=row["type"],
+            situation=row["situations"],
+            difficulty = row["difficulty"]
+        )
+        db.session.merge(exercise_templates)
 
-#     # ExerciseSetItem
-#     for _, row in df2.iterrows():
-#         template_item = ExerciseSetItem(
-#             id=int(row["id"]),
-#             template_id=int(row["template_id"]),
-#             exercise_id=int(row["exercise_id"]),
-#             order_in_set=int(row["order_in_set"])
-#         )
-#         db.session.merge(template_item)
+    # ExerciseSetItem
+    for _, row in df2.iterrows():
+        template_item = ExerciseSetItem(
+            id=int(row["id"]),
+            template_id=int(row["template_id"]),
+            exercise_id=int(row["exercise_id"]),
+            order_in_set=int(row["order_in_set"])
+        )
+        db.session.merge(template_item)
 
-#     # SetIntensityParameter
-#     for _, row in df3.iterrows():
-#         intensity = SetIntensityParameter(
-#             id=int(row["id"]),
-#             template_id=int(row["template_id"]),
-#             strength=row["strength"],
-#             default_reps=int(row["default_reps"]) if not pd.isna(row["default_reps"]) else None,
-#             default_seconds=int(row["default_seconds"]) if not pd.isna(row["default_seconds"]) else None,
-#             default_sets=int(row["default_sets"]) if not pd.isna(row["default_sets"]) else None,
-#         )
-#         db.session.merge(intensity)
+    # SetIntensityParameter
+    for _, row in df3.iterrows():
+        intensity = SetIntensityParameter(
+            id=int(row["id"]),
+            template_id=int(row["template_id"]),
+            strength=row["strength"],
+            default_reps=int(row["default_reps"]) if not pd.isna(row["default_reps"]) else None,
+            default_seconds=int(row["default_seconds"]) if not pd.isna(row["default_seconds"]) else None,
+            default_sets=int(row["default_sets"]) if not pd.isna(row["default_sets"]) else None,
+        )
+        db.session.merge(intensity)
 
-#     db.session.commit()
+    db.session.commit()
 
 def admin_required(f):
     @wraps(f)
