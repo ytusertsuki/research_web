@@ -23,7 +23,7 @@ login_manager.login_view = "login"
 # =============================
 # モデルをアプリ起動時に1回だけロード
 # =============================
-# predictor = EmotionPredictor("ai_model/bert_emotion_model.pth")  
+predictor = EmotionPredictor("ai_model/bert_emotion_model.pth")  
 
 @login_manager.user_loader
 def load_user(user_id):
