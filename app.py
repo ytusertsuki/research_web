@@ -20,6 +20,11 @@ login_manager = LoginManager()
 login_manager.init_app(app)
 login_manager.login_view = "login"
 
+# =============================
+# モデルをアプリ起動時に1回だけロード
+# =============================
+predictor = EmotionPredictor("ai_model/bert_emotion_model.pth")  
+
 @login_manager.user_loader
 def load_user(user_id):
     return User.query.get(int(user_id))
@@ -601,7 +606,6 @@ def input_text():
         text = request.form["text_form"]
         print(text)
         session["text"] = text
-        predictor = EmotionPredictor("ai_model/bert_emotion_model.pth")
         result = predictor.predict(text)
         analysis_results = [(emotion, round(float(score), 3)) for emotion, score in sorted(result, key=lambda x: x[1], reverse=True)]
         session["analysis_results"] = analysis_results
