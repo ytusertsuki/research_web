@@ -11,7 +11,7 @@ class EmotionPredictor:
     def __init__(self, model_path="ai_model/bert_emotion_model.pth"):
         self.tokenizer = BertTokenizer.from_pretrained("cl-tohoku/bert-base-japanese")
         self.model = BertForMultiLabelEmotion()
-        self.model.load_state_dict(torch.load(model_path, map_location=device,weights_only=False))
+        self.model = torch.load(model_path, map_location=device, weights_only=False)
         self.model.to(device)
         self.model.eval()
         self.emotion_labels = ["joy", "trust", "fear", "surprise", "sadness", "disgust", "anger", "anticipation"]

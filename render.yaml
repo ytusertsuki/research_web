@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: research-web
+    env: python
+    region: oregon
+    buildCommand: |
+      pip install -r requirements.txt
+      mkdir -p ai_model
+      python download_model.py
+    startCommand: gunicorn app:app
+    plan: standard
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: PYTHON_VERSION
+        value: 3.11
