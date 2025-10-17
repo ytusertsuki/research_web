@@ -2,12 +2,8 @@
 import os
 import gdown
 
-MODEL_DIR = "ai_model"
-os.makedirs(MODEL_DIR, exist_ok=True)
-
-# Google Drive ファイルID
 file_id = "1DFCgPpQpZddHdzRWFu2gdFPR3I9J2KyF"
-output_path = os.path.join(MODEL_DIR, "bert_emotion_model.pth")
+output_path = "bert_emotion_model.pth"
 
 # gdownで正しいバイナリをダウンロード
 url = f"https://drive.google.com/uc?id={file_id}"
