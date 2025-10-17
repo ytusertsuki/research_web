@@ -9,6 +9,17 @@ from download_model import ensure_model_exists
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
+_model = None
+
+def get_model():
+    global _model
+    if _model is None:
+        model_path = ensure_model_exists("ai_model/bert_emotion.pth")
+        _model = BertForMultiLabelEmotion()
+        state_dict = torch.load(model_path, map_location="cpu")
+        _model.load_state_dict(state_dict)
+        _model.eval()
+    return _model
 # 1. 推論用クラスとしてまとめる
 class EmotionPredictor:
     def __init__(self, model_path="bert_emotion_model.pth"):
