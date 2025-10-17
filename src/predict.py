@@ -3,6 +3,9 @@
 import torch
 from transformers import BertTokenizer
 from src.bert_model_def import BertForMultiLabelEmotion
+import sys, os
+sys.path.append(os.path.dirname(os.path.dirname(__file__)))
+from download_model import ensure_model_exists
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
