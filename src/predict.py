@@ -14,7 +14,7 @@ _model = None
 def get_model():
     global _model
     if _model is None:
-        model_path = ensure_model_exists("ai_model/bert_emotion.pth")
+        model_path = ensure_model_exists("bert_emotion_model.pth")
         _model = BertForMultiLabelEmotion()
         state_dict = torch.load(model_path, map_location="cpu")
         _model.load_state_dict(state_dict)
