@@ -9,6 +9,7 @@ device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 # 1. 推論用クラスとしてまとめる
 class EmotionPredictor:
     def __init__(self, model_path="bert_emotion_model.pth"):
+        model_path = ensure_model_exists(model_path)
         self.tokenizer = BertTokenizer.from_pretrained("cl-tohoku/bert-base-japanese")
         self.model = BertForMultiLabelEmotion()
         self.model = torch.load(model_path, map_location=device, weights_only=False)

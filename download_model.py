@@ -2,12 +2,23 @@
 import os
 import gdown
 
-file_id = "1DFCgPpQpZddHdzRWFu2gdFPR3I9J2KyF"
-output_path = "bert_emotion_model.pth"
+def ensure_model_exists(model_path="bert_emotion_model.pth"):
+    """モデルファイルが存在しない場合のみGoogle Driveからダウンロードする"""
+    if os.path.exists(model_path):
+        print(f"✅ モデルファイルは既に存在します: {model_path}")
+        return model_path
 
-# gdownで正しいバイナリをダウンロード
-url = f"https://drive.google.com/uc?id={file_id}"
-gdown.download(url, output_path, quiet=False)
+    print("📥 モデルをGoogle Driveからダウンロード中...")
 
-# 確認用
-print(f"Model saved to: {output_path}, size: {os.path.getsize(output_path)/1024/1024:.2f} MB")
+    # Google Driveの共有リンクID
+    file_id = "1DFCgPpQpZddHdzRWFu2gdFPR3I9J2KyF"
+    url = f"https://drive.google.com/uc?id={file_id}"
+
+    gdown.download(url, model_path, quiet=False)
+
+    if not os.path.exists(model_path):
+        raise FileNotFoundError("❌ モデルのダウンロードに失敗しました。URLまたはIDを確認してください。")
+
+    size = os.path.getsize(model_path) / (1024 * 1024)
+    print(f"✅ モデルダウンロード完了 ({size:.2f} MB): {model_path}")
+    return model_path
