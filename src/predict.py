@@ -29,20 +29,15 @@ class EmotionPredictor:
         ]
 
     def download_from_gdrive(self, file_id, dest_path):
-        """Google DriveのファイルIDを使ってダウンロード"""
         if not file_id:
             raise ValueError("Google Driveのfile_idが指定されていません。")
 
-        # Google DriveのダウンロードURL
         url = f"https://drive.google.com/uc?export=download&id={file_id}"
-
-        # 保存ディレクトリがなければ作成
-        os.makedirs(os.path.dirname(dest_path), exist_ok=True)
-
         response = requests.get(url)
         if response.status_code == 200:
             with open(dest_path, "wb") as f:
                 f.write(response.content)
+            print(f"✅ モデルを保存しました: {dest_path}")
         else:
             raise RuntimeError(f"Google Driveからのダウンロードに失敗しました: {response.status_code}")
 
