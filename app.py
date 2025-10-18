@@ -1,6 +1,5 @@
 from flask import Flask,render_template,session,request,url_for,jsonify,redirect,flash,abort,Response
 import random
-import download_model
 from models import db, PANASScore,EmotionInput,User,Profile,Session,SelectionLog,SetIntensityParameter,ExerciseTemplate,Exercise,ExerciseSetItem,BaselineRecord,FeedbackRecord
 import datetime
 from datetime import date, timedelta,timezone
