@@ -5,7 +5,7 @@ from models import db, PANASScore,EmotionInput,User,Profile,Session,SelectionLog
 import datetime
 from datetime import date, timedelta,timezone
 from src.bert_model_def import BertForMultiLabelEmotion
-from src.predict import get_model
+from src.predict import EmotionPredictor
 from flask_login import LoginManager, login_user, logout_user, login_required, current_user
 import pandas as pd
 from collections import Counter
@@ -24,7 +24,7 @@ login_manager.login_view = "login"
 # =============================
 # モデルをアプリ起動時に1回だけロード
 # =============================
-model = get_model() 
+predictor = EmotionPredictor(gdrive_id="1AbCdEfGHIjKlmNop")
 
 @login_manager.user_loader
 def load_user(user_id):
