@@ -618,6 +618,7 @@ def input_text():
         else:
             analysis_results = [(emotion, round(float(score), 3)) 
                                 for emotion, score in result]
+        analysis_results = sorted(analysis_results, key=lambda x: x[1], reverse=True)
         session["analysis_results"] = analysis_results
         print(analysis_results)
         

@@ -87,8 +87,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     labels.forEach((label, index) => {
       label.addEventListener("click", () => {
-        const leftPercent = 3.5 + index * 17.4; // スライダーの位置を計算（必要に応じて微調整）
-        slider.style.left = `${leftPercent}%`;
+        if (window.innerWidth <= 480) {
+          const topPercent = 1 + index * 17.85; // 上下方向
+          slider.style.top = `${topPercent}%`;
+        } else {
+          const leftPercent = 3.5 + index * 17.4;
+          slider.style.left = `${leftPercent}%`;
+        }
       });
     });
   });

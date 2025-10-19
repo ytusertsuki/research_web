@@ -11,9 +11,8 @@ body.AI-page {
 
 #title_AI {
     display: flex;
-    /* justify-content: center;      */
-    margin-left: 40%;
-    align-items: center;       
+    justify-content: center;     
+    align-items: center;      
     gap: 10px;                  
     height: 90px;
     text-align: center;
@@ -32,7 +31,7 @@ body.AI-page {
 
 .AI_comment{
     text-align: center;
-    font-size:32px;
+    font-size:30px;
 }
 
 .fas.fa-heart{
@@ -61,7 +60,7 @@ body.AI-page {
 }
 
 .example_button{
-  width: 600px;
+  width: 90%;
   display: inline-block;
   padding: 7px 20px;
   border-radius: 25px;
@@ -69,7 +68,8 @@ body.AI-page {
   color: #000;
   background-color: #fff;
   transition: .4s; 
-  font-size: 18px;    
+  font-size: 18px; 
+  margin: 0 auto;   
 }
 
 .input_form{
