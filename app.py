@@ -23,7 +23,7 @@ login_manager.login_view = "login"
 # =============================
 # モデルをアプリ起動時に1回だけロード
 # =============================
-predictor = EmotionPredictor(gdrive_id="1AbCdEfGHIjKlmNop")
+predictor = EmotionPredictor()
 
 @login_manager.user_loader
 def load_user(user_id):

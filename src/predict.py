@@ -1,5 +1,6 @@
 # src/predict.py
 import os
+import gdown
 import torch
 from transformers import BertTokenizer
 from src.bert_model_def import BertForMultiLabelEmotion
@@ -28,18 +29,16 @@ class EmotionPredictor:
             "joy", "trust", "fear", "surprise", "sadness", "disgust", "anger", "anticipation"
         ]
 
-    def download_from_gdrive(self, file_id, dest_path):
-        if not file_id:
-            raise ValueError("Google Driveのfile_idが指定されていません。")
+    def download_from_gdrive(self):
+            """Google Driveからモデルをダウンロード"""
+            url = f"https://drive.google.com/uc?id={self.file_id}"
+            gdown.download(url, self.model_path, quiet=False)
 
-        url = f"https://drive.google.com/uc?export=download&id={file_id}"
-        response = requests.get(url)
-        if response.status_code == 200:
-            with open(dest_path, "wb") as f:
-                f.write(response.content)
-            print(f"✅ モデルを保存しました: {dest_path}")
-        else:
-            raise RuntimeError(f"Google Driveからのダウンロードに失敗しました: {response.status_code}")
+            if not os.path.exists(self.model_path):
+                raise FileNotFoundError("❌ モデルのダウンロードに失敗しました。URLまたはIDを確認してください。")
+
+            size = os.path.getsize(self.model_path) / (1024 * 1024)
+            print(f"✅ モデルダウンロード完了 ({size:.2f} MB): {self.model_path}")
 
     def predict(self, text):
         """テキストを入力して感情確率を出力"""
