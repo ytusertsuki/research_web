@@ -607,13 +607,17 @@ def input_text():
             try:
                 # Colab API に POST
                 response = requests.post(COLAB_API_URL, json={"text": text}, timeout=30)
-                if response.status_code == 200:
-                    result = response.json()
-                else:
-                    result = {"error": f"Colab API エラー: {response.status_code}"}
+                response.raise_for_status()
+                result = response.json()
             except requests.exceptions.RequestException as e:
                 result = {"error": f"接続エラー: {str(e)}"}
-        analysis_results = [(emotion, round(float(score), 3)) for emotion, score in sorted(result, key=lambda x: x[1], reverse=True)]
+
+        # ここで安全に unpack
+        if isinstance(result, dict) and "error" in result:
+            analysis_results = []
+        else:
+            analysis_results = [(emotion, round(float(score), 3)) 
+                                for emotion, score in result]
         session["analysis_results"] = analysis_results
         print(analysis_results)
         
