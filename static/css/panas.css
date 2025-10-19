@@ -78,7 +78,7 @@ input[type="radio"] {
 
 .prev_btn, .next_btn {
   position: fixed !important;
-  top: 30% !important;
+  top: 25% !important;
   padding: 10px 20px;
   cursor: pointer;
   background-color: #eee;
