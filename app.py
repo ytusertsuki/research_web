@@ -23,7 +23,7 @@ login_manager.login_view = "login"
 # =============================
 # モデルをアプリ起動時に1回だけロード
 # =============================
-predictor = EmotionPredictor()
+predictor = None
 
 @login_manager.user_loader
 def load_user(user_id):
@@ -605,6 +605,10 @@ def input_text():
     elif request.method == 'POST':
         text = request.form["text_form"]
         print(text)
+        global predictor
+        if predictor is None:
+            print("📦 モデルを初回ロード中...")
+            predictor = EmotionPredictor()
         session["text"] = text
         result = predictor.predict(text)
         analysis_results = [(emotion, round(float(score), 3)) for emotion, score in sorted(result, key=lambda x: x[1], reverse=True)]
