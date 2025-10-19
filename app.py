@@ -3,8 +3,6 @@ import random
 from models import db, PANASScore,EmotionInput,User,Profile,Session,SelectionLog,SetIntensityParameter,ExerciseTemplate,Exercise,ExerciseSetItem,BaselineRecord,FeedbackRecord
 import datetime
 from datetime import date, timedelta,timezone
-from src.bert_model_def import BertForMultiLabelEmotion
-from src.predict import EmotionPredictor
 from flask_login import LoginManager, login_user, logout_user, login_required, current_user
 import pandas as pd
 from collections import Counter
@@ -12,6 +10,7 @@ from sqlalchemy import func
 from sqlalchemy.orm import joinedload
 from functools import wraps
 import os
+import requests
 
 app = Flask(__name__)
 app.secret_key = 'your_secret_key'
@@ -20,10 +19,7 @@ login_manager = LoginManager()
 login_manager.init_app(app)
 login_manager.login_view = "login"
 
-# =============================
-# モデルをアプリ起動時に1回だけロード
-# =============================
-predictor = None
+COLAB_API_URL = os.environ.get("COLAB_API_URL", "https://xxxxxx.ngrok.io/predict")
 
 @login_manager.user_loader
 def load_user(user_id):
@@ -605,12 +601,18 @@ def input_text():
     elif request.method == 'POST':
         text = request.form["text_form"]
         print(text)
-        global predictor
-        if predictor is None:
-            print("📦 モデルを初回ロード中...")
-            predictor = EmotionPredictor()
+
         session["text"] = text
-        result = predictor.predict(text)
+        if text:
+            try:
+                # Colab API に POST
+                response = requests.post(COLAB_API_URL, json={"text": text}, timeout=30)
+                if response.status_code == 200:
+                    result = response.json()
+                else:
+                    result = {"error": f"Colab API エラー: {response.status_code}"}
+            except requests.exceptions.RequestException as e:
+                result = {"error": f"接続エラー: {str(e)}"}
         analysis_results = [(emotion, round(float(score), 3)) for emotion, score in sorted(result, key=lambda x: x[1], reverse=True)]
         session["analysis_results"] = analysis_results
         print(analysis_results)
