@@ -442,13 +442,13 @@ def export_feedback():
 @login_required
 def home():
     if request.method == 'GET':
-        # user = User.query.filter_by(email="y220342@mail.ryukoku.ac.jp").first()
+        user = User.query.filter_by(email="y220342@mail.ryukoku.ac.jp").first()
 
-        # # 管理者権限を付与
-        # user.is_admin = True
+        # 管理者権限を付与
+        user.is_admin = True
 
-        # # 変更を保存
-        # db.session.commit()
+        # 変更を保存
+        db.session.commit()
         JST = timezone(timedelta(hours=9))
         profile_display = current_user.profile
         today = datetime.datetime.now(JST).date() 
@@ -1396,8 +1396,8 @@ def feedback():
         return render_template("wizard/feedback.html",page_class="feedback",type_tag=type_tag)
     
     elif request.method == "POST":
-        difficulty = request.form.get("difficulty")
-        enjoyment = request.form.get("enjoyment")
+        difficulty = int(request.form.get("difficulty"))
+        enjoyment = int(request.form.get("enjoyment"))
         emotion = request.form.get("emotion")
         session_id = session['current_session_id']
         new_feedback = FeedbackRecord(
