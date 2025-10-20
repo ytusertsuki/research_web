@@ -19,7 +19,7 @@ login_manager = LoginManager()
 login_manager.init_app(app)
 login_manager.login_view = "login"
 
-SPACE_API_URL = "https://yutrobistro-emotion-api.hf.space/predict"
+SPACE_API_URL =  "https://yutrobistro-emotion-bert.hf.space/predict"
 
 @login_manager.user_loader
 def load_user(user_id):
@@ -605,23 +605,25 @@ def input_text():
         session["text"] = text
         if text:
             try:
-                response = requests.post(SPACE_API_URL, json={"text": text}, timeout=(10, 120))
-                response.raise_for_status()  # エラーチェック
-
-                # 結果を受け取る
+                # Space にテキストを送信
+                response = requests.post(
+                    SPACE_API_URL,
+                    json={"text": text},
+                    timeout=60  # タイムアウトは長めに
+                )
+                response.raise_for_status()
                 result = response.json()
-                print("✅ 推論結果:", result)
+
+                # [(感情, スコア)] の形式に整形
+                analysis_results = [
+                    (emotion, round(float(score), 3)) for emotion, score in result
+                ]
+                # スコア順にソート
+                analysis_results = sorted(analysis_results, key=lambda x: x[1], reverse=True)
 
             except requests.exceptions.RequestException as e:
-                print("❌ 接続エラー:", str(e))
-                result = {"error": f"接続エラー: {str(e)}"}
-        # ここで安全に unpack
-        if isinstance(result, dict) and "error" in result:
-            analysis_results = []
-        else:
-            analysis_results = [(emotion, round(float(score), 3)) 
-                                for emotion, score in result]
-        analysis_results = sorted(analysis_results, key=lambda x: x[1], reverse=True)
+                analysis_results = []
+                print(f"⚠️ Space 送信エラー: {e}")
         session["analysis_results"] = analysis_results
         print(analysis_results)
         
