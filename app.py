@@ -612,7 +612,9 @@ def input_text():
                 result = response.json()
                 print("✅ 推論結果:", result)
 
-
+            except requests.exceptions.RequestException as e:
+                print("❌ 接続エラー:", str(e))
+                result = {"error": f"接続エラー: {str(e)}"}
         # ここで安全に unpack
         if isinstance(result, dict) and "error" in result:
             analysis_results = []
