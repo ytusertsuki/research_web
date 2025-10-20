@@ -19,7 +19,7 @@ login_manager = LoginManager()
 login_manager.init_app(app)
 login_manager.login_view = "login"
 
-SPACE_API_URL = "https://yutrobistro-emotion_api.hf.space/predict"
+SPACE_API_URL = "https://yutrobistro-emotion-api.hf.space/predict"
 
 @login_manager.user_loader
 def load_user(user_id):
@@ -605,13 +605,12 @@ def input_text():
         session["text"] = text
         if text:
             try:
-                # Space 側に POST して感情分析
-                response = requests.post(SPACE_API_URL, json={"text": text}, timeout=10)
-                response.raise_for_status()
-                result = response.json()  # [(感情, スコア)] が返る想定
-            except requests.exceptions.RequestException as e:
-                result = []
-                print(f"⚠️ Space 送信エラー: {e}")
+                response = requests.post(SPACE_API_URL, json={"text": text}, timeout=30)
+                response.raise_for_status()  # エラーチェック
+
+                # 結果を受け取る
+                result = response.json()
+                print("✅ 推論結果:", result)
 
 
         # ここで安全に unpack
