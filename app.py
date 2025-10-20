@@ -603,30 +603,28 @@ def input_text():
         print(text)
 
         session["text"] = text
-        if text:
-            try:
-                # Space にテキストを送信
-                response = requests.post(
-                    SPACE_API_URL,
-                    json={"text": text},
-                    timeout=60  # タイムアウトは長めに
-                )
-                response.raise_for_status()
-                result = response.json()
+        try:
+            # POST で送信
+            response = requests.post(
+                SPACE_API_URL,
+                json={"text": text},
+                timeout=60  # 必要に応じてタイムアウトを延長
+            )
+            response.raise_for_status()  # HTTPエラーがあれば例外
 
-                # [(感情, スコア)] の形式に整形
-                analysis_results = [
-                    (emotion, round(float(score), 3)) for emotion, score in result
-                ]
-                # スコア順にソート
-                analysis_results = sorted(analysis_results, key=lambda x: x[1], reverse=True)
+            # 結果を取得
+            result = response.json()
+            print("✅ 推論結果:", result)
+            analysis_results = sorted(result, key=lambda x: x[1], reverse=True)
 
-            except requests.exceptions.RequestException as e:
-                analysis_results = []
-                print(f"⚠️ Space 送信エラー: {e}")
-        session["analysis_results"] = analysis_results
-        print(analysis_results)
+            print("✅ 推論結果（スコア順）:", analysis_results)
+            session["analysis_results"] = analysis_results
+            print(analysis_results)
+
+        except requests.exceptions.RequestException as e:
+            print("⚠️ 推論リクエストエラー:", e)
         
+                
         return redirect(url_for('select')) 
 @app.route("/panas", methods=["GET","POST"])
 @login_required
