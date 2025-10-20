@@ -605,7 +605,7 @@ def input_text():
         session["text"] = text
         if text:
             try:
-                response = requests.post(SPACE_API_URL, json={"text": text}, timeout=30)
+                response = requests.post(SPACE_API_URL, json={"text": text}, timeout=(10, 120))
                 response.raise_for_status()  # エラーチェック
 
                 # 結果を受け取る
