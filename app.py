@@ -19,7 +19,7 @@ login_manager = LoginManager()
 login_manager.init_app(app)
 login_manager.login_view = "login"
 
-COLAB_API_URL = os.environ.get("COLAB_API_URL", "https://xxxxxx.ngrok.io/predict")
+SPACE_API_URL = "https://yutrobistro-emotion-bert.hf.space/predict"
 
 @login_manager.user_loader
 def load_user(user_id):
@@ -605,12 +605,14 @@ def input_text():
         session["text"] = text
         if text:
             try:
-                # Colab API に POST
-                response = requests.post(COLAB_API_URL, json={"text": text}, timeout=30)
+                # Space 側に POST して感情分析
+                response = requests.post(SPACE_API_URL, json={"text": text}, timeout=10)
                 response.raise_for_status()
-                result = response.json()
+                result = response.json()  # [(感情, スコア)] が返る想定
             except requests.exceptions.RequestException as e:
-                result = {"error": f"接続エラー: {str(e)}"}
+                result = []
+                print(f"⚠️ Space 送信エラー: {e}")
+
 
         # ここで安全に unpack
         if isinstance(result, dict) and "error" in result:
