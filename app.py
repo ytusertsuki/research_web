@@ -606,7 +606,7 @@ def input_text():
         payload = {"text": [text]}
 
         try:
-            response = requests.post(HF_SPACE_URL, json=payload, timeout=10)
+            response = requests.post(HF_SPACE_URL, json=payload, timeout=30)
             response.raise_for_status()
             data = response.json()
             analysis_results = data.get("result", [])
@@ -616,7 +616,7 @@ def input_text():
 
         # 結果が空の場合の安全処理
         if not analysis_results:
-            return render_template("error.html", message="感情分析に失敗しました。Spaceが起動中か確認してください。")
+            return render_template("dashboard/home.html", message="感情分析に失敗しました。Spaceが起動中か確認してください。")
                 
         return redirect(url_for('select')) 
 @app.route("/panas", methods=["GET","POST"])
