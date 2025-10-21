@@ -19,7 +19,7 @@ login_manager = LoginManager()
 login_manager.init_app(app)
 login_manager.login_view = "login"
 
-HF_SPACE_URL =  "https://yutrobistro-emotion-api.hf.space/run/predict"
+HF_SPACE_URL =  "https://yutrobistro-emotion_api.hf.space/api/predict"
 
 @login_manager.user_loader
 def load_user(user_id):
