@@ -141,8 +141,6 @@
 
 //   ユーザー情報編集
   edit_U_Btn.addEventListener("click", () => {
-    // 表示を隠して入力欄を表示
-    alert("おされたーーーーー");
     document.querySelectorAll(".user-info-container span").forEach(s => s.style.display = "none");
     document.querySelectorAll(".user-info-container input").forEach(i => i.style.display = "inline");
     edit_U_Btn.style.display = "none";
@@ -166,8 +164,6 @@
 
   //   しんたい情報編集
   edit_B_Btn.addEventListener("click", () => {
-    // 表示を隠して入力欄を表示
-    alert("おされたーーーーー");
     document.querySelectorAll(".body-info-container span").forEach(s => s.style.display = "none");
     document.querySelectorAll(".body-info-container input").forEach(i => i.style.display = "inline");
     edit_B_Btn.style.display = "none";
@@ -176,8 +172,6 @@
 
   //   しんたい情報保存
   save_B_Btn.addEventListener("click", () => {
-    // 表示を隠して入力欄を表示
-    alert("ほぞんされたー");
     document.getElementById("heightDisplay").textContent = document.getElementById("height-input").value;
     document.getElementById("weightDisplay").textContent = document.getElementById("weight-input").value;
     document.getElementById("goalweightDisplay").textContent = document.getElementById("goal-input").value;

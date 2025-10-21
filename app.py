@@ -19,7 +19,7 @@ login_manager = LoginManager()
 login_manager.init_app(app)
 login_manager.login_view = "login"
 
-HF_SPACE_URL = "https://yutrobistro-emotion-api.hf.space/predict"
+HF_SPACE_URL = "https://yutrobistro-emotionAPI2.hf.space/predict"
 
 @login_manager.user_loader
 def load_user(user_id):
@@ -603,7 +603,7 @@ def input_text():
         print(text)
 
         session["text"] = text
-        payload = {"text": text}
+        payload = {"data": [text]}
 
         try:
             response = requests.post(HF_SPACE_URL, json=payload, timeout=10)
