@@ -77,27 +77,23 @@ input[type="radio"] {
 
 
 .prev_btn, .next_btn {
-  position: fixed !important;
-  top: 25% !important;
-  padding: 10px 20px;
-  cursor: pointer;
+  position: fixed;
+  top: 70%; /* 画面縦中央 */
+  transform: translateY(-50%); /* 中央揃え */
+  width: 80px;
+  height: 80px;
   background-color: #eee;
-  border-radius: 4px;
   display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  gap: 4px;
   z-index: 1000;
+  cursor: pointer;
 }
 
-.prev_btn {
-  left: 40% !important;
-  transform: translateY(500%);
-}
+.prev_btn { left: 10%; }
+.next_btn { right: 10%; }
 
-.next_btn {
-  right: 40% !important;
-  transform: translateY(500%);
-}
 
 
 .swiper {
@@ -240,30 +236,24 @@ input[type="radio"] {
   height: 15px;
 } 
 
-.prev_btn {
-  left: 10% !important;
-  transform: translateY(250%);
-}
-
-.next_btn {
-  right: 10% !important;
-  transform: translateY(250%);
-}
+  .swiper-pagination {
+    bottom: 30%; /* 左右ボタンの少し下に */
+  }
 .prev_btn, .next_btn {
-  width: 40px;
-  height: 40px;
-  position: fixed !important;
-  top: 35% !important;
-  padding: 10px 20px;
-  cursor: pointer;
+  position: fixed;
+  top: 70%; /* 画面縦中央 */
+  transform: translateY(-50%); /* 中央揃え */
+  width: 60px;
+  height: 60px;
   background-color: #eee;
-  border-radius: 4px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 4px;
   z-index: 1000;
+  cursor: pointer;
 }
+
 .prev_btn p, .next_btn p {
   font-size: 12px;
 }
