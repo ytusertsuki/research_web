@@ -19,7 +19,7 @@ login_manager = LoginManager()
 login_manager.init_app(app)
 login_manager.login_view = "login"
 
-SPACE_API_URL =  "https://yutrobistro-emotion-api.hf.space/run/predict"
+HF_SPACE_URL = "https://yutrobistro-emotion-api.hf.space/predict"
 
 @login_manager.user_loader
 def load_user(user_id):
@@ -603,27 +603,20 @@ def input_text():
         print(text)
 
         session["text"] = text
+        payload = {"text": text}
+
         try:
-            # POST で送信
-            response = requests.post(
-                SPACE_API_URL,
-                json={"text": text},
-                timeout=60  # 必要に応じてタイムアウトを延長
-            )
-            response.raise_for_status()  # HTTPエラーがあれば例外
+            response = requests.post(HF_SPACE_URL, json=payload, timeout=10)
+            response.raise_for_status()
+            data = response.json()
+            analysis_results = data.get("result", [])
+        except Exception as e:
+            print(f"⚠️ 推論リクエストエラー: {e}")
+            analysis_results = []
 
-            # 結果を取得
-            result = response.json()
-            print("✅ 推論結果:", result)
-            analysis_results = sorted(result, key=lambda x: x[1], reverse=True)
-
-            print("✅ 推論結果（スコア順）:", analysis_results)
-            session["analysis_results"] = analysis_results
-            print(analysis_results)
-
-        except requests.exceptions.RequestException as e:
-            print("⚠️ 推論リクエストエラー:", e)
-        
+        # 結果が空の場合の安全処理
+        if not analysis_results:
+            return render_template("error.html", message="感情分析に失敗しました。Spaceが起動中か確認してください。")
                 
         return redirect(url_for('select')) 
 @app.route("/panas", methods=["GET","POST"])
