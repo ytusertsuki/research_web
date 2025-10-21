@@ -603,7 +603,7 @@ def input_text():
         print(text)
 
         session["text"] = text
-        payload = {"text": [text]}
+        payload = {"text": text}
 
         try:
             response = requests.post(HF_SPACE_URL, json=payload, timeout=30)
