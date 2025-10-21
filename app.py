@@ -610,6 +610,7 @@ def input_text():
             response.raise_for_status()
             data = response.json()
             analysis_results = data.get("result", [])
+            session["analysis_results"] = analysis_results
         except Exception as e:
             print(f"⚠️ 推論リクエストエラー: {e}")
             analysis_results = []
