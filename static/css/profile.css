@@ -115,13 +115,14 @@ body.profile {
 #right-foot4 { top: -40px; left: 43%; }
 
 .user-status{
-    display: grid;
+    display: none;
     place-items: center;
 }
 
+
 .status-box{
     width: 90%;
-    height: 90%;
+    height: 300px;
     border: 3px solid #00ffff;
     border-radius: 33px;
     background-color: #959292;
@@ -140,7 +141,7 @@ body.profile {
 
 .user-content{
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr;
 }
 
 .user-info-container{
@@ -156,14 +157,15 @@ body.profile {
 }
 
 .award-container{
-    display: grid;
+    display: none;
     place-items: center;
     margin: 10px;
+
 }
 
 .info-container{
     width: 90%;
-    height: 90%;
+    height: 300px;
     border: 3px solid #0ff;
     border-radius: 33px;
     background-color: #959292;
@@ -288,11 +290,7 @@ body.profile {
     .edit_button{
         width: 70px;
         height: 40px;
-        position: absolute;
         font-size: 18px;
-        top: 80%;
-        left: 50%;
-        transform: translateX(-50%);
         color: #FFFFFF;
         border: 1px solid #FFFFFF;
         background-color: #959292;    
@@ -310,11 +308,8 @@ body.profile {
     .save_button{
         width: 70px;
         height: 40px;
-        position: absolute;
         font-size: 18px;
-        bottom: 10px;
-        left: 50%;
-        transform: translateX(-50%);
+
         color: #ffffff;
         border: 1px solid #FFFFFF;
         background-color: #959292;
