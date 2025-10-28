@@ -121,32 +121,19 @@ def ensure_session_exists():
 
     return None
 
-def get_first_exercise_set_item_id(category, intensity, situation):
+def get_exercise_template_id(category, intensity, situation):
     """
     category: 運動種目
     intensity: 強度
     situation: 場所
-
-    戻り値: ExerciseSetItem の ID 1 件、該当なしの場合 None
+    戻り値: ExerciseTemplate.id
     """
-    template = ExerciseTemplate.query.join(SetIntensityParameter).filter(
+    template = ExerciseTemplate.query.filter(
         ExerciseTemplate.type == category,
         ExerciseTemplate.situation.contains(situation),
         ExerciseTemplate.difficulty.contains(intensity)
     ).first()
-
-    if not template:
-        return None
-
-    # 最初の ExerciseSetItem を取得
-    item = ExerciseSetItem.query.filter_by(template_id=template.id)\
-                .order_by(ExerciseSetItem.order_in_set).first()
-
-    if not item:
-        return None
-
-    return item.id
-
+    return template.id if template else None
 
 def get_exercise_sets(category, intensity, situation):
     """
