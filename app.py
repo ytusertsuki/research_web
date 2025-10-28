@@ -1198,7 +1198,7 @@ def element():
         print(emotion,exercise)
         print(prescription)
         session_id = session['current_session_id']
-        exercise_template_id = int(get_first_exercise_set_item_id(exercise, difficulty, situation))
+        exercise_template_id = int(get_exercise_template_id(exercise, difficulty, situation))
 
         new_log = SelectionLog(
             session_id=session_id,                   
