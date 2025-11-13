@@ -30,7 +30,6 @@ app.config['SQLALCHEMY_DATABASE_URI'] = os.environ['DATABASE_URL']  # Renderの�
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 db.init_app(app)
 
-
 # with app.app_context():
 #     db.create_all()
 #     print("✅ SQLite データベースとテーブルを作成しました！")
@@ -40,33 +39,38 @@ EXCEL_FILE = "exercise_master_kai.xlsx"
 
 def init_db():
     with app.app_context():
+        # すでにデータがある場合はスキップ
+        if ExerciseTable.query.count() > 0:
+            print("データベースに既存データがあります。Excel 読み込みはスキップします。")
+            return
+
+        print("Excel から初期データを読み込みます…")
         df = pd.read_excel(EXCEL_FILE)
 
-        db.create_all()
-        # ExerciseTable.__table__.drop(db.engine)
-        
-        # # テーブルを再作成する
-        # ExerciseTable.__table__.create(db.engine)
-        # ExerciseTable
         for _, row in df.iterrows():
             exercise_table = ExerciseTable(
-                id=int(row["id"]),
                 menu_name=row["menu_name"],
                 category=row["category"],
+
                 reps=int(row["reps"]) if not pd.isna(row["reps"]) else None,
-                seconds= int(row["seconds"]) if not pd.isna(row["seconds"]) else None,
+                seconds=int(row["seconds"]) if not pd.isna(row["seconds"]) else None,
+
                 set=int(row["set"]),
                 rest=int(row["rest"]) if not pd.isna(row["rest"]) else None,
+
                 video_link=row["video_link"] if not pd.isna(row["video_link"]) else None,
-                place=row["place"] if not pd.isna(row["place"]) else None
+                place=row["place"] if not pd.isna(row["place"]) else None,
+
+                # 使うロジックにだけ依存（Excel にないなら False のまま）
+                use_reps=("reps" in df.columns and not pd.isna(row["reps"])),
+                use_seconds=("seconds" in df.columns and not pd.isna(row["seconds"])),
             )
-            db.session.merge(exercise_table)
 
-            db.session.commit()     
-            print("初回データ投入完了")
-        else:
-            print("データベースに既存データがあります。Excel 読み込みはスキップします。")
+            db.session.add(exercise_table)
 
+        db.session.commit()
+        print("初回データ投入完了！")
+ 
 def admin_required(f):
     @wraps(f)
     def decorated_function(*args, **kwargs):

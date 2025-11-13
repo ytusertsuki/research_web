@@ -5,6 +5,43 @@ body.feedback{
     font-size: 20px;
     margin-left: 2%;
 }
+.answer_slider {
+    width: 90%;        /* 親要素の幅を広げる */
+    max-width: 600px;  /* 最大幅 */
+    margin: 0 auto;    /* 中央寄せ */
+}
+
+.answer_slider input[type="range"] {
+    width: 100%;       /* 親幅いっぱいに広げる */
+    height: 8px;
+}
+
+.answer_slider output {
+    display: block;
+    text-align: center;
+    margin-top: 5px;
+    font-weight: bold;
+}
+
+.answer_slider .slider_labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 5px;
+    font-size: 0.7em;
+}
+.location-wrapper {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+}
+.location-item {
+    text-align: center;
+}
+.location-box {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
 
 label {
   cursor: pointer;

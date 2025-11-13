@@ -8,42 +8,40 @@
     {% endif %}
    
     <p class="feedback_title">1.提案された運動はどうでしたか？</p>
-    <div class="answer_selectorItem1">
-        <label class="selectorItem1">
-        <input type="radio" name="difficulty" value="1">
-        <p>楽だった</p>
-        </label>
-        <label class="selectorItem1">
-        <input type="radio" name="difficulty" value="2" checked>
-        <p>ちょうど良かった</p>
-        </label>
-        <label class="selectorItem1">
-        <input type="radio" name="difficulty" value="3">
-        <p>きつかった</p>
-        </label>
+    <div class="answer_slider">
+        <input type="range" id="rpe" name="rpe" min="0" max="10" value="5" step="1" oninput="rpe_output.value = rpe.value">
+        <output id="rpe_output">5</output>
+        <div class="slider_labels">
+            <span>0: とても楽</span>
+            <span>2: 楽</span>
+            <span>4: ややきつい</span>
+            <span>6: きつい</span>
+            <span>8: とてもきつい</span>
+            <span>10: もう限界</span>
+        </div>
     </div>
 
     <!-- 質問2 -->
     <p class="feedback_title">2. 運動は楽しかったですか？</p>
     <div class="answer_selectorItem2">
     <label class="selectorItem2">
-        <input type="radio" name="enjoyment" value="1" >
+        <input type="radio" name="enjoyment" value="0" >
         <p>全く楽しくなかった</p>
     </label>
     <label class="selectorItem2">
-        <input type="radio" name="enjoyment" value="2">
+        <input type="radio" name="enjoyment" value="1">
         <p>あまり楽しくなかった</p>
     </label>
     <label class="selectorItem2">
-        <input type="radio" name="enjoyment" value="3" checked>
+        <input type="radio" name="enjoyment" value="2" checked>
         <p>どちらともいえない</p>
     </label>
     <label class="selectorItem2">
-        <input type="radio" name="enjoyment" value="4">
+        <input type="radio" name="enjoyment" value="3">
         <p>やや楽しかった</p>
     </label>
     <label class="selectorItem2">
-        <input type="radio" name="enjoyment" value="5">
+        <input type="radio" name="enjoyment" value="4">
         <p>とても楽しかった</p>
     </label>
     </div>
