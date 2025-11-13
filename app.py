@@ -40,7 +40,7 @@ EXCEL_FILE = "exercise_master_kai.xlsx"
 
 def init_db():
     with app.app_context():
-        df = pd.read_excel("EXCEL_FILE")
+        df = pd.read_excel(EXCEL_FILE)
 
         db.create_all()
         # ExerciseTable.__table__.drop(db.engine)
