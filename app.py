@@ -1,6 +1,6 @@
 from flask import Flask,render_template,session,request,url_for,jsonify,redirect,flash,abort,Response
 import random
-from models import db, PANASScore,EmotionInput,User,Profile,Session,SelectionLog,SetIntensityParameter,ExerciseTemplate,Exercise,ExerciseSetItem,BaselineRecord,FeedbackRecord
+from models import db, PANASScore,EmotionInput,User,Profile,Session,SelectionLog,SetIntensityParameter,ExerciseTemplate,Exercise,ExerciseSetItem,BaselineRecord,FeedbackRecord,ExerciseLog,ExerciseTable
 import datetime
 from datetime import date, timedelta,timezone
 from flask_login import LoginManager, login_user, logout_user, login_required, current_user
@@ -36,70 +36,33 @@ db.init_app(app)
 #     print("✅ SQLite データベースとテーブルを作成しました！")
 
 
-EXCEL_FILE = "exercise_master.xlsx"
+EXCEL_FILE = "exercise_master_kai.xlsx"
 
 def init_db():
     with app.app_context():
-        # テーブルがなければ作成
+        df = pd.read_excel("EXCEL_FILE")
+
         db.create_all()
+        # ExerciseTable.__table__.drop(db.engine)
+        
+        # # テーブルを再作成する
+        # ExerciseTable.__table__.create(db.engine)
+        # ExerciseTable
+        for _, row in df.iterrows():
+            exercise_table = ExerciseTable(
+                id=int(row["id"]),
+                menu_name=row["menu_name"],
+                category=row["category"],
+                reps=int(row["reps"]) if not pd.isna(row["reps"]) else None,
+                seconds= int(row["seconds"]) if not pd.isna(row["seconds"]) else None,
+                set=int(row["set"]),
+                rest=int(row["rest"]) if not pd.isna(row["rest"]) else None,
+                video_link=row["video_link"] if not pd.isna(row["video_link"]) else None,
+                place=row["place"] if not pd.isna(row["place"]) else None
+            )
+            db.session.merge(exercise_table)
 
-        # Exercise テーブルが空なら初回投入
-        if Exercise.query.first() is None:
-            # Excel 読み込み
-            df_exercise = pd.read_excel(EXCEL_FILE, sheet_name="Exercise")
-            df_template = pd.read_excel(EXCEL_FILE, sheet_name="ExerciseTemplate")
-            df_setitem = pd.read_excel(EXCEL_FILE, sheet_name="ExerciseTemplateItem")
-            df_intensity = pd.read_excel(EXCEL_FILE, sheet_name="SetIntensityParameter")
-
-            # Exercise
-            for _, row in df_exercise.iterrows():
-                exercise = Exercise(
-                    id=int(row["id"]),
-                    menu_name=row["menu_name"],
-                    category=row["category"],
-                    target_area=row["body_part"],
-                    equipment=row["equipment"],
-                    video_link=row["video_link"] if not pd.isna(row["video_link"]) else None,
-                    description=row["description"] if not pd.isna(row["description"]) else None,
-                    use_reps=bool(row.get("use_reps", False)),
-                    use_seconds=bool(row.get("use_seconds", False))
-                )
-                db.session.merge(exercise)
-
-            # ExerciseTemplate
-            for _, row in df_template.iterrows():
-                template = ExerciseTemplate(
-                    id=int(row["id"]),
-                    name=row["name"],
-                    type=row["type"],
-                    situation=row["situations"],
-                    difficulty=row["difficulty"]
-                )
-                db.session.merge(template)
-
-            # ExerciseSetItem
-            for _, row in df_setitem.iterrows():
-                item = ExerciseSetItem(
-                    id=int(row["id"]),
-                    template_id=int(row["template_id"]),
-                    exercise_id=int(row["exercise_id"]),
-                    order_in_set=int(row["order_in_set"])
-                )
-                db.session.merge(item)
-
-            # SetIntensityParameter
-            for _, row in df_intensity.iterrows():
-                intensity = SetIntensityParameter(
-                    id=int(row["id"]),
-                    template_id=int(row["template_id"]),
-                    strength=row["strength"],
-                    default_reps=int(row["default_reps"]) if not pd.isna(row["default_reps"]) else None,
-                    default_seconds=int(row["default_seconds"]) if not pd.isna(row["default_seconds"]) else None,
-                    default_sets=int(row["default_sets"]) if not pd.isna(row["default_sets"]) else None,
-                )
-                db.session.merge(intensity)
-
-            db.session.commit()
+            db.session.commit()     
             print("初回データ投入完了")
         else:
             print("データベースに既存データがあります。Excel 読み込みはスキップします。")
@@ -135,65 +98,41 @@ def get_exercise_template_id(category, intensity, situation):
     ).first()
     return template.id if template else None
 
-def get_exercise_sets(category, intensity, situation):
-    """
-    category: 運動種目（例: 'ピラティス'）
-    intensity: 強度（例: '未経験', '初級', '中級'）
-    situation: 場所（例: '家', 'ジム', '座りながら'）
-    """
+def get_exercise_list(category, place):
+    exercises = [
+        ex for ex in ExerciseTable.query.filter(ExerciseTable.category == category).all()
+        if place in ex.place
+    ]
 
-    template = ExerciseTemplate.query.join(SetIntensityParameter).filter(
-    ExerciseTemplate.type == category,
-    ExerciseTemplate.situation.contains(situation),
-    ExerciseTemplate.difficulty.contains(intensity)).first()
+    result = []
 
-    if not template:
-        return []  # 該当なし
-
-    # 強度パラメータ
-    intensity_param = SetIntensityParameter.query.filter_by(
-        template_id=template.id,
-        strength=intensity
-    ).first()
-
-    # セット内の運動を順番に取得
-    items = ExerciseSetItem.query.filter_by(template_id=template.id).order_by(ExerciseSetItem.order_in_set).all()
-
-    exercises = []
-    for item in items:
-        exercise = item.exercise  # リレーションから取得
-        if not exercise:
-            continue
-
-        # レップ数 or 秒数をExerciseのフラグで制御
+    for i, ex in enumerate(exercises):
+        # レップ数 or 秒数
         reps_or_seconds = None
-        if exercise.use_reps:
-            reps_or_seconds = intensity_param.default_reps if intensity_param else 0
-        elif exercise.use_seconds:
-            reps_or_seconds = intensity_param.default_seconds if intensity_param else 0
+        if ex.reps is not None and ex.reps != 0:
+            reps_or_seconds = ex.reps
+            unit = "回"
+        elif ex.seconds is not None and ex.seconds != 0:
+            reps_or_seconds = ex.seconds
+            unit = "秒"
+        else:
+            reps_or_seconds = None
+            unit = ""
 
-        sets = intensity_param.default_sets if intensity_param else 1
+        # 次の種目の休憩（最後は None）
+        next_rest = exercises[i + 1].rest if i + 1 < len(exercises) else None
 
-        exercises.append({
-            "name": exercise.menu_name,
+        result.append({
+            "menu_name":ex.menu_name,
             "reps_or_seconds": reps_or_seconds,
-            "sets": sets,
-            "category":exercise.category,
-            "body_part":exercise.equipment,
-            "video_link":exercise.video_link,
-            "use_reps": exercise.use_reps,      # True/False
-            "use_seconds": exercise.use_seconds 
+            "unit": unit,
+            "sets": ex.set,
+            "rest": ex.rest,
+            "next_rest": next_rest,
+            "video_link": ex.video_link
         })
 
-    # 最終結果を1件のテンプレートとして返す
-    result = {
-        "template_name": template.name,
-        "category": template.type,       
-        "exercises": exercises
-    }
-
     return result
-
 
 
 @app.route("/")
@@ -423,19 +362,84 @@ def export_feedback():
     return Response(generate(), mimetype="text/csv",
                     headers={"Content-Disposition":"attachment;filename=feedback_records.csv"})
 
+# =====================================
+# Session + PANAS + Feedback + Emotion + Baseline 一括出力
+# =====================================
+from flask import Response
+from sqlalchemy.orm import joinedload
+
+@app.route("/admin/export/all_sessions", endpoint="export_all_sessions")
+@login_required
+@admin_required
+def export_all_sessions():
+    # Session を起点に、必要なリレーションをまとめて取得
+    sessions = Session.query.options(
+        joinedload(Session.panas_pre),
+        joinedload(Session.panas_post),
+        joinedload(Session.feedback_record),
+        joinedload(Session.exercise_logs)
+    ).order_by(Session.session_starttime.desc()).all()
+
+    def generate():
+        # BOM付きヘッダー
+        yield "\ufeffuser_id,session_id,condition,session_starttime,start_datetime,end_datetime,pre_p1,pre_p2,pre_p3,pre_p4,pre_p5,pre_p6,pre_p7,pre_p8,pre_n1,pre_n2,pre_n3,pre_n4,pre_n5,pre_n6,pre_n7,pre_n8,pre_p_total,pre_n_total,post_p1,post_p2,post_p3,post_p4,post_p5,post_p6,post_p7,post_p8,post_n1,post_n2,post_n3,post_n4,post_n5,post_n6,post_n7,post_n8,post_p_total,post_n_total,feedback_effort,feedback_enjoyment,feedback_emotion,exercise_logs\n"
+
+        for s in sessions:
+            line = [
+                str(s.user_id),
+                str(s.id),
+                s.condition or "",
+                str(s.session_starttime) if s.session_starttime else "",
+                str(s.start_datetime) if s.start_datetime else "",
+                str(s.end_datetime) if s.end_datetime else ""
+            ]
+
+            # PANAS pre
+            pre = s.panas_pre
+            line += [str(getattr(pre, f"p{i}") if pre else "") for i in range(1,9)]
+            line += [str(getattr(pre, f"n{i}") if pre else "") for i in range(1,9)]
+            line += [str(pre.p_total_score if pre else ""), str(pre.n_total_score if pre else "")]
+
+            # PANAS post
+            post = s.panas_post
+            line += [str(getattr(post, f"p{i}") if post else "") for i in range(1,9)]
+            line += [str(getattr(post, f"n{i}") if post else "") for i in range(1,9)]
+            line += [str(post.p_total_score if post else ""), str(post.n_total_score if post else "")]
+
+            # Feedback（1件のみ）
+            fb = s.feedback_record
+            line += [
+                str(fb.effort_level if fb and fb.effort_level is not None else ""),
+                str(fb.enjoyment_level if fb and fb.enjoyment_level is not None else ""),
+                fb.emotion if fb and fb.emotion else ""
+            ]
+
+            # ExerciseLogs（複数あれば | で結合）
+            exercises = []
+            for ex in s.exercise_logs:
+                ex_str = f"{ex.exercise_category} ({ex.chosen_type or ''}, {ex.place or ''})"
+                exercises.append(ex_str)
+            line += ["|".join(exercises)]
+
+            # 日本語も含むので str() で None を空文字にし、join で文字化け防止
+            line = [str(x) for x in line]
+            yield ",".join(line) + "\n"
+
+    return Response(generate(), mimetype="text/csv",
+                    headers={"Content-Disposition": "attachment;filename=all_sessions.csv"})
 
 
 @app.route("/home", methods=["GET"])
 @login_required
 def home():
     if request.method == 'GET':
-        user = User.query.filter_by(email="y220342@mail.ryukoku.ac.jp").first()
+        # user = User.query.filter_by(email="y220342@mail.ryukoku.ac.jp").first()
 
-        # 管理者権限を付与
-        user.is_admin = True
+        # # 管理者権限を付与
+        # user.is_admin = True
 
-        # 変更を保存
-        db.session.commit()
+        # # 変更を保存
+        # db.session.commit()
         JST = timezone(timedelta(hours=9))
         profile_display = current_user.profile
         today = datetime.datetime.now(JST).date() 
@@ -588,24 +592,14 @@ def input_text():
     elif request.method == 'POST':
         text = request.form["text_form"]
         print(text)
-
         session["text"] = text
-        payload = {"text": text}
-
-        try:
-            response = requests.post(HF_SPACE_URL, json=payload, timeout=30)
-            response.raise_for_status()
-            data = response.json()
-            analysis_results = data.get("result", [])
-            session["analysis_results"] = analysis_results
-        except Exception as e:
-            print(f"⚠️ 推論リクエストエラー: {e}")
-            analysis_results = []
-
-        # 結果が空の場合の安全処理
-        if not analysis_results:
-            return render_template("dashboard/home.html", message="感情分析に失敗しました。Spaceが起動中か確認してください。")
-                
+        predictor = EmotionPredictor("ai_model/bert_emotion_model.pth")
+        result = predictor.predict(text)
+        print(f"Result size: {len(str(result)) / 1024 / 1024:.2f} MB")
+        analysis_results = [(emotion, round(float(score), 3)) for emotion, score in sorted(result, key=lambda x: x[1], reverse=True)]
+        session["analysis_results"] = analysis_results
+        print(analysis_results)
+        
         return redirect(url_for('select')) 
 @app.route("/panas", methods=["GET","POST"])
 @login_required
@@ -863,16 +857,10 @@ def select():
     prescription_type = {
         "joy": [
                 {
-                    "label": "喜びを味わう",
-                    "type": "内省",
-                    "icon": "fa-solid fa-hands-holding-circle",
-                    "explanation":"今の喜びをじっくり味わい、心と体に意識を向ける"
-                },
-                {
-                    "label": "もっと元気に",
-                    "type": "活力付与",
-                    "icon": "fa-solid fa-person-running",
-                    "explanation":"軽く体を動かして、喜びをさらに感じる"
+                    "label": "バランスを取り戻す",
+                    "type": "調整",
+                    "icon": "fa-solid fa-moon",
+                    "explanation":"静かに動きながら、心と体のバランスを整える"
                 },
                 {
                     "label": "新しい挑戦",
@@ -893,26 +881,20 @@ def select():
                     "type": "癒やし",
                     "icon": "fa-solid fa-leaf",
                     "explanation":"静かな動きで心を落ち着け、リラックスする"
-                },
-                {
-                    "label": "前向きなエネルギーに変える",
-                    "type": "活力付与",
-                    "icon": "fa-solid fa-person-running",
-                    "explanation":"軽い運動で体を目覚めさせ、気持ちを整える"
                 }
         ],
         "fear": [
                 {
-                    "label": "安心を取り戻す",
-                    "type": "癒やし",
-                    "icon": "fa-solid fa-leaf",
-                    "explanation":"呼吸に集中して、緊張を和らげる"
+                    "label": "視点を変えてみる",
+                    "type": "再構築",
+                    "icon": "fa-solid fa-lightbulb",
+                    "explanation": "今の状況の別の見方を考え、前向きな意味を見つける"
                 },
                 {
-                    "label": "不安の原因を考えたい",
-                    "type": "内省",
+                    "label": "心を落ち着ける",
+                    "type": "沈静",
                     "icon": "fa-solid fa-hands-holding-circle",
-                    "explanation":"自分の心を観察し、落ち着きを取り戻す"
+                    "explanation": "ゆっくり呼吸しながら、気持ちを穏やかに整える"
                 }
         ],
         "surprise": [
@@ -927,12 +909,6 @@ def select():
                     "type": "発散",
                     "icon": "fa-solid fa-bolt-lightning",
                     "explanation":"体を動かして、気持ちを解放する"
-                },
-                {
-                    "label": "心を落ち着ける",
-                    "type": "内省",
-                    "icon": "fa-solid fa-hands-holding-circle",
-                    "explanation":"呼吸や軽い動きで心を整え、驚きを受け止める"
                 }
         ],
         "sadness":[
@@ -947,26 +923,20 @@ def select():
                     "type": "内省",
                     "icon": "fa-solid fa-hands-holding-circle",
                     "explanation":"心にある悲しみを静かに感じ取り、落ち着きを取り戻す"
-                },
-                {
-                    "label": "気持ちをリフレッシュ",
-                    "type": "気分の切り替え",
-                    "icon": "fa-solid fa-arrows-rotate",
-                    "explanation":"体を軽く動かして、気持ちを前向きに切り替える"
                 }
         ],
         "disgust": [
                 {
-                    "label": "新しい感覚に切り替える",
-                    "type": "気分の切り替え",
-                    "icon": "fa-solid fa-arrows-rotate",
-                    "explanation":"呼吸やストレッチで気持ちを整える"
+                    "label": "気持ちを受けとめる",
+                    "type": "内省",
+                    "icon": "fa-solid fa-hands-holding-circle",
+                    "explanation":"心にある悲しみを静かに感じ取り、落ち着きを取り戻す"
                 },
                 {
-                    "label": "気持ちを振り払う",
-                    "type": "発散",
-                    "icon": "fa-solid fa-bolt-lightning",
-                    "explanation":"体を動かしてネガティブな感情を流す"
+                    "label": "視点を変えてみる",
+                    "type": "再構築",
+                    "icon": "fa-solid fa-lightbulb",
+                    "explanation": "今の状況の別の見方を考え、前向きな意味を見つける"
                 }
         ],
         "anger": [
@@ -977,36 +947,30 @@ def select():
                     "explanation":"強めの運動で、怒りを安全に解放する"
                 },
                 {
-                    "label": "心を落ち着ける",
-                    "type": "調整",
-                    "icon": "fa-solid fa-arrows-rotate",
-                    "explanation":"ゆっくりした動きで、気持ちを落ち着ける"
+                    "label": "視点を変えてみる",
+                    "type": "再構築",
+                    "icon": "fa-solid fa-lightbulb",
+                    "explanation": "今の状況の別の見方を考え、前向きな意味を見つける"
                 },
                 {
-                    "label": "落ち着きへのスイッチ",
-                    "type": "気分の切り替え",
-                    "icon": "fa-solid fa-arrows-rotate",
-                    "explanation":"呼吸と軽い動きで、怒りをリセットする"
-                }                
+                    "label": "心を落ち着ける",
+                    "type": "沈静",
+                    "icon": "fa-solid fa-hands-holding-circle",
+                    "explanation": "ゆっくり呼吸しながら、気持ちを穏やかに整える"
+                }
         ],
         "anticipation": [
                 {
-                    "label": "未来へのエネルギー",
-                    "type": "活力付与",
-                    "icon": "fa-solid fa-person-running",
-                    "explanation":"運動で体を目覚めさせ、気持ちを前向きにする"
-                },
-                {
-                    "label": "気持ちを整える",
+                    "label": "バランスを取り戻す",
                     "type": "調整",
-                    "icon": "fa-solid fa-arrows-rotate",
-                    "explanation":"落ち着いた動きで、気持ちを整える"
+                    "icon": "fa-solid fa-moon",
+                    "explanation":"静かに動きながら、心と体のバランスを整える"
                 },
                 {
-                    "label": "未来を思い描く",
-                    "type": "内省",
-                    "icon": "fa-solid fa-hands-holding-circle",
-                    "explanation":"自分のワクワクを味わい、心を落ち着ける"
+                    "label": "新しい挑戦",
+                    "type": "チャレンジ",
+                    "icon": "fa-solid fa-trophy",
+                    "explanation":"少し負荷のある運動で、達成感と喜びを味わう"
                 }
         ],
                                              
@@ -1065,60 +1029,53 @@ def select():
 def element():
     exercise_tools = {
         "joy": {
-            "内省": {
-                "ピラティス": ["家", "ジム", "座りながら", "寝ながら"]
-            },
-            "活力付与": {
-                "短時間インターバル有酸素": ["家", "ジム", "屋外"]
+            "調整": {
+                "ウォーキング": ["ジム", "屋外"]
             },
             "チャレンジ": {
-                "筋トレ": ["家", "ジム", "座りながら"]
+                "筋トレ": ["家", "ジム"]
             }
         },
         "trust": {
-            "内省": {"ピラティス": ["家", "ジム", "座りながら", "寝ながら"]},
-            "癒やし": {"静的ストレッチ": ["家", "ジム", "屋外", "座りながら", "寝ながら"]},
-            "活力付与": {"軽めの有酸素運動": ["家", "ジム", "屋外"]}
+            "内省": {"静的ストレッチ": ["家"]},
+            "癒やし": {"ヨガ": ["家"]},
         },
         "fear": {
-            "癒やし": {"呼吸法": ["家", "ジム", "屋外", "座りながら", "寝ながら", "移動中"]},
-            "内省": {"ピラティス": ["家", "ジム", "座りながら", "寝ながら"]}
+            "沈静": {"呼吸法": ["家"]},
+            "再構築": {"ピラティス": ["家"]}
         },
         "surprise": {
-            "内省": {"ピラティス": ["家", "ジム", "座りながら", "寝ながら"]},
-            "発散": {"動的ストレッチ": ["家", "ジム", "屋外", "座りながら"]},
-            "調整": {"静的ストレッチ": ["家", "ジム", "屋外", "座りながら", "寝ながら"]}
+            "発散": {"動的ストレッチ": ["家", "ジム"]},
+            "調整": {"ウォーキング": ["ジム", "屋外"]}
         },
         "sadness": {
-            "内省": {"ピラティス": ["家", "ジム", "座りながら", "寝ながら"]},
-            "癒やし": {"静的ストレッチ": ["家", "ジム", "屋外", "座りながら", "寝ながら"]},
-            "気分の切り替え": {"ウォーキング": ["屋外"]}
+            "内省": {"静的ストレッチ": ["家"]},
+            "癒やし": {"ヨガ": ["家"]}
         },
         "disgust": {
-            "発散": {"動的ストレッチ": ["家", "ジム", "屋外", "座りながら"]},
-            "気分の切り替え": {"静的ストレッチ": ["家", "ジム", "屋外", "座りながら", "寝ながら"]}
+            "内省": {"静的ストレッチ": ["家"]},
+            "再構築": {"ピラティス": ["家"]}
         },
         "anger": {
-            "発散": {"高強度サーキット": ["家", "ジム"]},
-            "調整": {"ヨガ": ["家", "ジム", "屋外", "座りながら"]},
-            "気分の切り替え": {"動的ストレッチ": ["家", "ジム", "屋外", "座りながら"]}
+            "発散": {"動的ストレッチ": ["家"]},
+            "調整": {"ヨガ": ["家"]},
+            "再構築": {"ピラティス": ["家"]}
         },
         "anticipation": {
-            "活力付与": {"有酸素運動": ["家", "ジム", "屋外"]},
-            "調整": {"ヨガ": ["家", "ジム", "屋外", "座りながら"]},
-            "内省": {"ピラティス": ["家", "ジム", "座りながら", "寝ながら"]}
+            "調整": {"ヨガ": ["家"]},
+            "チャレンジ": {"筋トレ": ["家", "ジム"]}
         }
     }
 
     places = {
         "ジム": {
             "img": "/static/img/selector_img/inthegym.jpg",
-            "value":"ジム",
+            "value":"屋内（ジム）",
             "説明": "ジムにて"
         },
         "家": {
             "img": "/static/img/selector_img/house.jpg",
-            "value": "家",
+            "value": "屋内（家）",
             "説明": "家で"
         },
         "屋外": {
@@ -1144,13 +1101,13 @@ def element():
     }
 
     effects = {
-        "発散": "たまったエネルギーを発散しましょう",
-        "癒やし": "心をやさしく癒やしましょう",
-        "内省": "気持ちをじっくり味わいましょう",
+        "発散": "たまった感情を体を動かして外に出しましょう",
+        "沈静": "心の動きを静めて落ち着きを取り戻しましょう",
+        "癒やし": "自分をいたわり、心を穏やかに整えましょう",
         "調整": "心と体のバランスを整えましょう",
-        "活力付与": "前向きなエネルギーを得ましょう",
-        "気分の切り替え": "気持ちを切り替えましょう",
-        "チャレンジ":"新しいことにチャレンジしましょう"
+        "チャレンジ": "新しいことに挑戦して自信を高めましょう",
+        "内省": "気持ちをじっくり見つめ直しましょう",
+        "再構築": "気持ちを整理し、新しい視点を持ちましょう"
     }
 
     result = ensure_session_exists()
@@ -1198,30 +1155,26 @@ def element():
         print(emotion,exercise)
         print(prescription)
         session_id = session['current_session_id']
-        exercise_template_id = int(get_exercise_template_id(exercise, difficulty, situation))
 
-        new_log = SelectionLog(
-            session_id=session_id,                   
-            exercise_template_id= exercise_template_id,        
+        new_log = ExerciseLog(
+            session_id=session_id,
             main_emotion=emotion,
             chosen_type=prescription,
-            equipment_required=situation,
-            difficulty_level=difficulty,
-            exercise_category=exercise
+            exercise_category=exercise,
+            place=situation
         )
 
         # DBに保存
         db.session.add(new_log)
         db.session.commit()
-        result = get_exercise_sets(exercise, difficulty, situation)
+        result = get_exercise_list(exercise, situation)
 
-        # 出力
-        if not result or not result.get("exercises"):
+        if not result:
             print("該当する運動がありません")
         else:
-            print(f"テンプレート名: {result['template_name']}")
-            for ex in result["exercises"]:
-                print(f"{ex['name']}\t{ex['reps_or_seconds']}\t{ex['sets']}セット")
+            for ex in result:
+                print(f"{ex['menu_name']}\t{ex['reps_or_seconds']}\t{ex['sets']}セット")
+
 
         return redirect(url_for('menu_display'))
 
@@ -1236,8 +1189,8 @@ def menu_display():
         exercise = session["exercise"]
         situation = session["situation"]
         difficulty = session["difficulty"]
-        result = get_exercise_sets(exercise, difficulty, situation)
-        return render_template("wizard/menu_display.html",page_class="menu_display",result=result,situation=situation,difficulty=difficulty)
+        result = get_exercise_list(exercise, situation)
+        return render_template("wizard/menu_display.html",page_class="menu_display",result=result,situation=situation,exercise=exercise)
     
 @app.route("/execute", methods=["GET","POST"])
 @login_required
@@ -1246,10 +1199,8 @@ def execute():
         exercise = session["exercise"]
         situation = session["situation"]
         difficulty = session["difficulty"]
-        result = get_exercise_sets(exercise, difficulty, situation)
-        exercises = result["exercises"]
-        print(exercises)
-        total_sets = sum(ex['sets'] for ex in exercises)
+        result = get_exercise_list(exercise, situation)
+        total_sets = sum(ex['sets'] for ex in result) 
         session_id = session.get("current_session_id")  # ← ここで取得！
         JST = timezone(timedelta(hours=9))
         if not session_id:
@@ -1263,7 +1214,7 @@ def execute():
         db.session.commit()
 
         print(f"開始時間を記録しました: {current_session.start_datetime}")
-        return render_template("wizard/execute.html",page_class="execute",exercises=exercises, total_sets=total_sets)
+        return render_template("wizard/execute.html",page_class="execute",exercises=result, total_sets=total_sets)
     
 @app.route("/exercise_self", methods=["GET","POST"])
 @login_required
@@ -1310,28 +1261,30 @@ def exercise_select():
                 "value": "静的ストレッチ",
                 "説明": "静的ストレッチ"
             },
-            "動的ストレッチ": {
+            "呼吸法": {
                 "img": "/static/img/exercise_category/Dynamicstretch.jpg",
+                "value": "呼吸法",
+                "説明": "呼吸法"
+            },
+            "動的ストレッチ": {
+                "img": "/static/img/exercise_category/HIIT.jpg",
                 "value": "動的ストレッチ",
                 "説明": "動的ストレッチ"
-            },
-            "HIIT": {
-                "img": "/static/img/exercise_category/HIIT.jpg",
-                "value": "HIIT",
-                "説明": "HIIT"
             }
         }
         return render_template("wizard/exercise_select.html",page_class = "exercise_select",exercise_category=exercises_category)
     
     elif request.method == "POST":
+        place = request.form.get("location") 
         ex_category = request.form.get("category")
         print(ex_category)
         emotion = session["max_emotion"]
         session_id = session['current_session_id']
-        new_log = SelectionLog(
-            session_id=session_id,                   
+        new_log = ExerciseLog(
+            session_id=session_id,
             main_emotion=emotion,
-            exercise_category=ex_category
+            exercise_category=ex_category,
+            place=place
         )
 
         # DBに保存
@@ -1381,8 +1334,8 @@ def feedback():
         return render_template("wizard/feedback.html",page_class="feedback",type_tag=type_tag)
     
     elif request.method == "POST":
-        difficulty = int(request.form.get("difficulty"))
-        enjoyment = int(request.form.get("enjoyment"))
+        difficulty = request.form.get("rpe")
+        enjoyment = request.form.get("enjoyment")
         emotion = request.form.get("emotion")
         session_id = session['current_session_id']
         new_feedback = FeedbackRecord(
@@ -1489,7 +1442,7 @@ def record():
             max_score = 0
             print(emotion_scores)
 
-        logs = SelectionLog.query.join(Session).filter(Session.user_id == current_user.id).all()
+        logs = ExerciseLog.query.join(Session).filter(Session.user_id == current_user.id).all()
 
         
 
@@ -1590,5 +1543,4 @@ def search():
 def thank_you():
     return "ご回答ありがとうございました！"
 if __name__ == "__main__":
-    init_db()
     app.run(debug=True)

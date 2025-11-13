@@ -10,9 +10,9 @@
     <div class="exercise_menu_description">
         <div class="exercise_title">{{ result.template_name }}</div>
         <div class="attributebox">
-            <div class="exercise_category">{{ result.category }}</div>
+            <div class="exercise_category">{{ exercise }}</div>
             <div class="vertical-line"></div>
-            <div class="exercise_difficulty">{{ difficulty }}</div>
+            <div class="exercise_difficulty">15分</div>
             <div class="vertical-line"></div>
             <div class="exercise_situation">{{ situation}}</div>
         </div>
@@ -20,9 +20,9 @@
     </div>
 
     <div class="menuContainer">
-        {% for ex in result.exercises %}
+        {% for ex in result %}
         <div class="menubox">
-            <div class="menu-name">{{ loop.index }}.{{ ex.name }}</div>
+            <div class="menu-name">{{ loop.index }}.{{ ex.menu_name }}</div>
             <div class="setRepBox">
                 <div class="menu-rep">{{ ex.reps_or_seconds }}{% if ex.use_reps %}回{% elif ex.use_seconds %}秒{% endif %}</div>
                 <div class="menu-set">{{ ex.sets }}セット</div>

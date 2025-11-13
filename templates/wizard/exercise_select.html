@@ -6,20 +6,45 @@
     </div>
 </div>
 
+<div class="select-discription">運動を行った場所を選んでください</div>
+
+<div class="location-selector">
+    <div class="location-wrapper">
+        <div class="location-item">
+            <input type="radio" name="location" id="indoor" value="屋内" checked>
+            <label for="indoor">
+                <div class="location-box">
+                    <div class="location-title">屋内</div>
+                    <div class="location-explanation">ジムや自宅など屋内で行った場合</div>
+                </div>
+            </label>
+        </div>
+        <div class="location-item">
+            <input type="radio" name="location" id="outdoor" value="屋外">
+            <label for="outdoor">
+                <div class="location-box">
+                    <div class="location-title">屋外</div>
+                    <div class="location-explanation">公園や道端など屋外で行った場合</div>
+                </div>
+            </label>
+        </div>
+    </div>
+
+
 <div class="select-discription">主に行った種目を教えてください</div>
 
 <form action="/exercise_select" method="post">
     <div class = "selector">
         {% set pc_columns = exercise_category|length %}
-        <div class="selector-wrapper">
+        <div class="selector-wrappers">
             {% for key, cat in exercise_category.items() %}
-            <div class="selector-item">
+            <div class="selector-itemt">
                 <input type="radio" name="category" id="{{cat.value }}" value="{{cat.value }}"{% if loop.first %}checked{% endif %}>
                 <label for="{{ cat.value }}">
-                    <div class="selector-imgWrapper">
+                    <div class="selector-imgWrappert">
                         <img src="{{ cat.img }}" alt="{{ cat.value }}">
-                        <div class="selector-box">
-                            <div class="selector-title">{{ cat.説明 }}</div>
+                        <div class="selector-boxt">
+                            <div class="selector-titlet">{{ cat.説明 }}</div>
                         </div>
                     </div>
                 </label>

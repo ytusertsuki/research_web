@@ -1,6 +1,37 @@
 body.exercise_select{
   background-color: #fff7ed; 
 }
+
+.location-item {
+    margin: 0 auto 2em;
+    padding: 1em;
+    gap: 15px;
+    text-align: center;
+    box-sizing: border-box; /* パディング込みで幅を調整 */
+}
+
+/* 画像や中身の調整が必要なら以下も追加 */
+.location-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    border: 5px double #CCCFD6;
+    border-radius: 33px;
+}
+
+.location-wrapper {
+    display: flex;
+    justify-content: space-around; /* ボックス間を均等に配置 */
+    flex-wrap: wrap; /* 画面が狭い場合に折り返す */
+}
+
+.location-item input[type="radio"]:checked + label .location-box {
+    border-color: #4CAF50;         /* 緑色に変更 */
+    box-shadow: 0 0 15px rgba(76, 175, 80, 0.5); /* 影で浮かせる */
+    transform: scale(1.05);        /* 少し大きく */
+}
+
 .select_pragraph{
   display: inline-block;
   position: relative;

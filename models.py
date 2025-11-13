@@ -74,6 +74,7 @@ class Session(db.Model):
     baseline_record = db.relationship("BaselineRecord", back_populates="session", uselist=False, cascade="all, delete-orphan")
     feedback_record = db.relationship("FeedbackRecord", back_populates="session", uselist=False, cascade="all, delete-orphan")
     prescription = db.relationship("SelectionLog", back_populates="session", uselist=False)
+    exercise_logs = db.relationship("ExerciseLog", back_populates="session", cascade="all, delete-orphan")
 
 
 # =====================================
@@ -192,6 +193,21 @@ class SelectionLog(db.Model):
     template = db.relationship("ExerciseTemplate", back_populates="selection_logs")
     session = db.relationship("Session", back_populates="prescription")
 
+class ExerciseLog(db.Model):
+    __tablename__ = "exercise_logs"
+
+    id = db.Column(db.Integer, primary_key=True)
+    session_id = db.Column(db.Integer, db.ForeignKey("sessions.id"))
+
+    # 感情・処方タイプ・運動の基本情報
+    main_emotion = db.Column(db.String, nullable=False)
+    chosen_type = db.Column(db.String, nullable=True)
+    exercise_category = db.Column(db.String, nullable=False)
+
+    # 実施環境（屋内・屋外など）
+    place = db.Column(db.String, nullable=True)
+
+    session = db.relationship("Session", back_populates="exercise_logs")
 
 # =====================================
 # 運動テンプレートと構成要素
@@ -244,3 +260,19 @@ class ExerciseSetItem(db.Model):
 
     exercise = db.relationship("Exercise")
     template = db.relationship("ExerciseTemplate", back_populates="set_items")
+
+class ExerciseTable(db.Model):
+    __tablename__ = "exercise_tables"
+
+    id = db.Column(db.Integer, primary_key=True)
+    menu_name = db.Column(db.String, nullable=False)
+    category = db.Column(db.String, nullable=False)
+    reps = db.Column(db.Integer, nullable=True)       
+    seconds = db.Column(db.Integer, nullable=True) 
+    set = db.Column(db.Integer, nullable=False)
+    rest = db.Column(db.Integer, nullable=True)
+    video_link = db.Column(db.String, nullable=True)
+    place = db.Column(db.String, nullable=True)
+    use_reps = db.Column(db.Boolean, default=False)
+    use_seconds = db.Column(db.Boolean, default=False)
+

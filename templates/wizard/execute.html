@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block content %}
-<a href="" class="closed_botton">
+<a href="{{ url_for('menu_display') }}" class="closed_botton">
     <i class="fa-solid fa-xmark"></i>
 </a>
 <div class="progress-exercise-container">
@@ -9,7 +9,7 @@
 
 <!-- カード -->
 <div class="exercise-card" id="exercise-card">
-    <h3 id="menu-exercise-name"></h3>
+    
     <div class="video-container">
         <!-- サムネイル画像 + リンク -->
         <a id="video-link" href="" target="_blank">
@@ -17,10 +17,11 @@
         </a>
     </div>
 
-
+    <p id="menu-exercise-name"></p>
     <div class="exercise-info">
         <span id="reps"></span>
         <span id="set-count"></span>
+        <span id="next-rest"></span>
     </div>
     <button class="next-exercise" id="next-btn">次の運動へ</button>
 </div>
@@ -39,34 +40,44 @@
     const nextBtn = document.getElementById("next-btn");
 
 
-    function updateCard() {
-        if (currentIndex >= exercises.length) {
-            document.getElementById("exercise-card").innerHTML = `
+const nextRestSpan = document.getElementById("next-rest");
+
+function updateCard() {
+    if (currentIndex >= exercises.length) {
+        document.getElementById("exercise-card").innerHTML = `
             <h3>すべての運動が完了しました！</h3>
             <a href="{{ url_for('after_panas') }}" class="finish-link">運動後のフィードバックへ</a>
         `;
-            progressBar.style.width = "100%";
-            return;
-        }
-
-        const ex = exercises[currentIndex];
-
-        menuName.textContent = ex.name;
-
-        // サムネイルとリンクを設定
-        const videoId = ex.video_link;
-        videoThumbnail.src = "https://img.youtube.com/vi/" + videoId + "/hqdefault.jpg";
-        videoLink.href = "https://www.youtube.com/watch?v=" + videoId;
-
-        repsSpan.textContent = ex.reps_or_seconds + (ex.use_reps ? "回" : "秒");
-        setCount.textContent = currentSet + " / " + ex.sets + "セット";
-
-        const totalSetsCompleted = exercises.slice(0, currentIndex).reduce((sum, e) => sum + e.sets, 0) + (currentSet - 1);
-        const totalSets = exercises.reduce((sum, e) => sum + e.sets, 0);
-        progressBar.style.width = ((totalSetsCompleted / totalSets) * 100) + "%";
-
+        progressBar.style.width = "100%";
+        return;
     }
 
+    const ex = exercises[currentIndex];
+
+    // メニュー名
+    menuName.textContent = ex.menu_name;
+
+
+    // サムネイルとリンク
+    videoThumbnail.src = "https://img.youtube.com/vi/" + ex.video_link + "/hqdefault.jpg";
+    videoLink.href = "https://www.youtube.com/watch?v=" + ex.video_link;
+
+    // 回数 or 秒数
+    repsSpan.textContent = ex.reps_or_seconds + ex.unit;
+    setCount.textContent = currentSet + " / " + ex.sets + "セット";
+
+    // 次の休憩時間を表示
+    if (ex.next_rest !== null) {
+        nextRestSpan.textContent = "次の休憩: " + ex.next_rest + "秒";
+    } else {
+        nextRestSpan.textContent = ""; // 最後の種目は表示なし
+    }
+
+    // 進捗バー
+    const totalSetsCompleted = exercises.slice(0, currentIndex).reduce((sum, e) => sum + e.sets, 0) + (currentSet - 1);
+    const totalSets = exercises.reduce((sum, e) => sum + e.sets, 0);
+    progressBar.style.width = ((totalSetsCompleted / totalSets) * 100) + "%";
+}
 
     nextBtn.addEventListener("click", () => {
         const ex = exercises[currentIndex];
