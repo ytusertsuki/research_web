@@ -589,7 +589,7 @@ def input_text():
             
         return render_template("wizard/AI.html",page_class="AI-page",display_sentence=display_sentence)
     
-     elif request.method == 'POST':
+    elif request.method == 'POST':
         text = request.form["text_form"]
         print(text)
 
