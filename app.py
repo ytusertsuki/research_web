@@ -33,7 +33,8 @@ db.init_app(app)
 # with app.app_context():
 #     db.create_all()
 #     print("✅ SQLite データベースとテーブルを作成しました！")
-
+with app.app_context():
+    db.create_all()
 
 EXCEL_FILE = "exercise_master_kai.xlsx"
 
