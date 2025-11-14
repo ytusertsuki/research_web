@@ -589,18 +589,26 @@ def input_text():
             
         return render_template("wizard/AI.html",page_class="AI-page",display_sentence=display_sentence)
     
-    elif request.method == 'POST':
+     elif request.method == 'POST':
         text = request.form["text_form"]
         print(text)
+
         session["text"] = text
-        predictor = EmotionPredictor("ai_model/bert_emotion_model.pth")
-        result = predictor.predict(text)
-        print(f"Result size: {len(str(result)) / 1024 / 1024:.2f} MB")
-        analysis_results = [(emotion, round(float(score), 3)) for emotion, score in sorted(result, key=lambda x: x[1], reverse=True)]
-        session["analysis_results"] = analysis_results
-        print(analysis_results)
-        
-        return redirect(url_for('select')) 
+        payload = {"text": text}
+
+        try:
+            response = requests.post(HF_SPACE_URL, json=payload, timeout=30)
+            response.raise_for_status()
+            data = response.json()
+            analysis_results = data.get("result", [])
+            session["analysis_results"] = analysis_results
+        except Exception as e:
+            print(f"⚠️ 推論リクエストエラー: {e}")
+            analysis_results = []
+
+        # 結果が空の場合の安全処理
+        if not analysis_results:
+            return render_template("dashboard/home.html", message="感情分析に失敗しました。Spaceが起動中か確認してください。")
 @app.route("/panas", methods=["GET","POST"])
 @login_required
 def panas():
@@ -1015,6 +1023,7 @@ def select():
 
         db.session.add(new_input)
         db.session.commit()
+        
         
         return render_template("wizard/select.html",page_class="select",analysis_results=analysis_results,jp_emotion = analysis_results_jp,sent_text=sent_text,selects=select,type_tag=type_tag)
     
