@@ -1555,6 +1555,3 @@ def thank_you():
     return "ご回答ありがとうございました！"
 if __name__ == "__main__":
     app.run(debug=True)
-    with app.app_context():
-        init_db()
-        print("Render PostgreSQL に初期データを投入しました！")
