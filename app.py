@@ -1235,6 +1235,19 @@ def exercise_self():
         return result   
     
     if request.method == "GET":
+        session_id = session.get("current_session_id")  # ← ここで取得！
+        JST = timezone(timedelta(hours=9))
+        if not session_id:
+            return "セッションが見つかりません", 400
+
+        current_session = Session.query.get(session_id)
+        if not current_session:
+            return "無効なセッションIDです", 404
+
+        current_session.start_datetime = datetime.datetime.now(JST)
+        db.session.commit()
+
+        print(f"開始時間を記録しました: {current_session.start_datetime}")    
         return render_template("wizard/exercise_self.html")
     
 
