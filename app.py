@@ -42,7 +42,7 @@ def delete_session(session_id: int):
     db.session.query(BaselineRecord).filter(BaselineRecord.session_id == session_id).delete()
     
     # sessions を削除
-    db.session.query(SessionModel).filter(SessionModel.id == session_id).delete()
+    db.session.query(Session).filter(Session.id == session_id).delete()
     
     db.session.commit()
 
