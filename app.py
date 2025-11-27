@@ -38,10 +38,16 @@ with app.app_context():
 
 EXCEL_FILE = "exercise_master_kai.xlsx"
 def delete_session(session_id: int):
-    # baseline_records を先に削除
+    """
+    session_id を参照する関連データを先に削除してからセッションを削除
+    """
+    # baseline_records の削除
     db.session.query(BaselineRecord).filter(BaselineRecord.session_id == session_id).delete()
     
-    # sessions を削除
+    # emotion_inputs の削除
+    db.session.query(EmotionInput).filter(EmotionInput.session_id == session_id).delete()
+    
+    # sessions の削除
     db.session.query(Session).filter(Session.id == session_id).delete()
     
     db.session.commit()
