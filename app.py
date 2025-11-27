@@ -207,7 +207,7 @@ def delete_magic_session():
     session_obj = Session.query.get(session_id)
     if not session_obj:
         flash("セッションが存在しません")
-        return redirect(url_for("admin_dashboard"))
+        return redirect(url_for("admin"))
 
     try:
         # PANAS
@@ -228,7 +228,7 @@ def delete_magic_session():
         db.session.rollback()
         flash(f"削除中にエラーが発生しました: {e}")
 
-    return redirect(url_for("admin_dashboard"))
+    return redirect(url_for("admin"))
 
 # =====================================
 # PANASスコア出力
