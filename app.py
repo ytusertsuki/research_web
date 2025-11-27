@@ -202,17 +202,33 @@ def admin_dashboard():
 @login_required
 @admin_required
 def delete_magic_session():
-    """
-    マジックナンバー 126 の session を即削除
-    """
-    MAGIC_SESSION_ID = 126  # ここを削除したい session ID に変える
+    session_id = 126  # マジックナンバー
+
+    session_obj = Session.query.get(session_id)
+    if not session_obj:
+        flash("セッションが存在しません")
+        return redirect(url_for("admin_dashboard"))
 
     try:
-        delete_session(MAGIC_SESSION_ID)
-    except Exception as e:
-        return f"削除中にエラーが発生しました: {str(e)}", 500
+        # PANAS
+        if session_obj.panas_pre:
+            db.session.delete(session_obj.panas_pre)
+        if session_obj.panas_post:
+            db.session.delete(session_obj.panas_post)
 
-    return f"Session {MAGIC_SESSION_ID} を削除しました"
+        # SelectionLog
+        if session_obj.prescription:
+            db.session.delete(session_obj.prescription)
+
+        # ここまで削除すれば cascade で EmotionInput, BaselineRecord, FeedbackRecord, ExerciseLog は削除される
+        db.session.delete(session_obj)
+        db.session.commit()
+        flash(f"セッション {session_id} を削除しました")
+    except Exception as e:
+        db.session.rollback()
+        flash(f"削除中にエラーが発生しました: {e}")
+
+    return redirect(url_for("admin_dashboard"))
 
 # =====================================
 # PANASスコア出力
