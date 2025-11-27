@@ -184,6 +184,21 @@ def admin_dashboard():
     sessions = Session.query.all()
     return render_template("admin/dashboard.html", users=users, sessions=sessions)
 
+@app.route("/admin/delete_magic_session", methods=["POST"])
+@login_required
+@admin_required
+def delete_magic_session():
+    """
+    マジックナンバー 126 の session を即削除
+    """
+    MAGIC_SESSION_ID = 126  # ここを削除したい session ID に変える
+
+    try:
+        delete_session(MAGIC_SESSION_ID)
+    except Exception as e:
+        return f"削除中にエラーが発生しました: {str(e)}", 500
+
+    return f"Session {MAGIC_SESSION_ID} を削除しました"
 
 # =====================================
 # PANASスコア出力

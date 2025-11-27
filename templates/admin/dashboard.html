@@ -44,6 +44,14 @@
     {% endfor %}
 </table>
 
+<form action="{{ url_for('admin_delete_magic_session') }}" method="POST" style="margin-top:20px;">
+    <button type="submit" 
+        style="padding:10px 20px; background-color:#f44336; color:white; border:none; border-radius:5px; cursor:pointer;">
+        Session 126 を削除
+    </button>
+</form>
+
+
 <!-- CSV出力ボタン -->
 <div style="margin-top:20px; display:flex; gap:10px; flex-wrap:wrap;">
     <a href="{{ url_for('export_panas') }}" class="csv_button" style="padding:10px 20px; background-color:#4CAF50; color:white; text-decoration:none; border-radius:5px;">
