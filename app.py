@@ -37,6 +37,14 @@ with app.app_context():
     db.create_all()
 
 EXCEL_FILE = "exercise_master_kai.xlsx"
+def delete_session(session_id: int):
+    # baseline_records を先に削除
+    db.session.query(BaselineRecord).filter(BaselineRecord.session_id == session_id).delete()
+    
+    # sessions を削除
+    db.session.query(SessionModel).filter(SessionModel.id == session_id).delete()
+    
+    db.session.commit()
 
 def init_db():
     with app.app_context():
