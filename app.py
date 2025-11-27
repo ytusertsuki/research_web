@@ -210,18 +210,35 @@ def delete_magic_session():
         return redirect(url_for("admin"))
 
     try:
-        # PANAS
+        # PANAS スコアを削除
         if session_obj.panas_pre:
             db.session.delete(session_obj.panas_pre)
         if session_obj.panas_post:
             db.session.delete(session_obj.panas_post)
 
-        # SelectionLog
+        # SelectionLog を削除
         if session_obj.prescription:
             db.session.delete(session_obj.prescription)
 
-        # ここまで削除すれば cascade で EmotionInput, BaselineRecord, FeedbackRecord, ExerciseLog は削除される
+        # EmotionInput をすべて削除
+        for ei in session_obj.emotion_inputs:
+            db.session.delete(ei)
+
+        # BaselineRecord を削除
+        if session_obj.baseline_record:
+            db.session.delete(session_obj.baseline_record)
+
+        # FeedbackRecord を削除
+        if session_obj.feedback_record:
+            db.session.delete(session_obj.feedback_record)
+
+        # ExerciseLog を削除
+        for el in session_obj.exercise_logs:
+            db.session.delete(el)
+
+        # 最後に Session 自体を削除
         db.session.delete(session_obj)
+
         db.session.commit()
         flash(f"セッション {session_id} を削除しました")
     except Exception as e:
